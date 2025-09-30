@@ -9,11 +9,11 @@ Welcome to the comprehensive documentation for the Fantasy Shop Keeper game - an
 - **[Development Milestones](Development-Milestones)** - Complete roadmap with implementation guidelines and quality gates
 
 ### 🏗️ Development Progress
-- **[Milestone 1: Core Combat & Adventurer System](Milestone-1)** - ✅ COMPLETE - Health-based auto-combat with full UI
-- **[Milestone 2: Material Collection & Loot System](Milestone-2)** - 🚧 In Planning
-- **[Milestone 3: Manual Crafting System](Milestone-3)** - 📋 Planned  
-- **[Milestone 4: Shop Management & Sales](Milestone-4)** - 📋 Planned
-- **[Milestone 5: Game Polish & Integration](Milestone-5)** - 📋 Planned
+- **[Milestone 1: Core Combat & Adventurer System](Milestone-1)** - Health-based auto-combat with full UI
+- **[Milestone 2: Material Collection & Loot System](Milestone-2)** - Material collection and inventory management
+- **[Milestone 3: Manual Crafting System](Milestone-3)** - Recipe-based item creation  
+- **[Milestone 4: Shop Management & Sales](Milestone-4)** - Customer interaction and sales
+- **[Milestone 5: Game Polish & Integration](Milestone-5)** - Final polish and integration
 
 ### 🔧 Technical Documentation
 - **[Architecture Overview](Architecture)** - System design and code organization
@@ -26,20 +26,13 @@ Welcome to the comprehensive documentation for the Fantasy Shop Keeper game - an
 - **[Game Balance](Game-Balance)** - Economic models and progression curves
 - **[Art Style Guide](Art-Style-Guide)** - Visual design standards and asset guidelines
 
-## 🎯 Current Status
-
-**Active Branch**: `milestone-1/godot-best-practices`  
-**Current Focus**: Code review fixes and Godot C# best practices implementation  
-**Test Coverage**: 86/86 tests passing (100% success rate)  
-**Build Status**: ✅ Clean compilation with no warnings
-
 ## 🚀 Getting Started
 
 ### For Developers
 1. Clone the repository and checkout the active development branch
 2. Review the [Architecture Overview](Architecture) and [Godot Best Practices](Godot-Best-Practices)
 3. Run `dotnet test` to verify all tests are passing
-4. Check the current [Milestone 1](Milestone-1) implementation status
+4. Check the current milestone implementation status
 
 ### For Contributors
 1. Read the [Game Concept](Game-Concept) to understand the vision
@@ -55,13 +48,6 @@ Welcome to the comprehensive documentation for the Fantasy Shop Keeper game - an
 - **Testing**: Comprehensive unit testing with xUnit
 - **Code Style**: Godot C# best practices with Allman bracing
 
-## 🔄 Recent Updates
-
-- ✅ **Milestone 1 Complete** - Full combat system with UI integration
-- ✅ **GameLogger Simplified** - Improved readability and maintainability  
-- ✅ **Code Review Fixes** - Indentation and formatting improvements
-- ✅ **Documentation Migration** - Organized documentation in git submodule
-
 ---
 
-*This wiki is actively maintained and updated as the project evolves. Last updated: September 30, 2025*
+*This wiki is actively maintained and updated as the project evolves.*
