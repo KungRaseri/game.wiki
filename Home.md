@@ -5,26 +5,26 @@ Welcome to the comprehensive documentation for the Fantasy Shop Keeper game - an
 ## 📚 Documentation Structure
 
 ### 🎮 Game Design
-- **[Game Concept & Overview](game-concept.md)** - Core gameplay mechanics, systems overview, and MVP features
-- **[Development Milestones](development-milestones.md)** - Complete roadmap with implementation guidelines and quality gates
+- **[Game Concept & Overview](Game-Concept)** - Core gameplay mechanics, systems overview, and MVP features
+- **[Development Milestones](Development-Milestones)** - Complete roadmap with implementation guidelines and quality gates
 
 ### 🏗️ Development Progress
-- **[Milestone 1: Core Combat & Adventurer System](milestones/milestone-1.md)** - ✅ COMPLETE - Health-based auto-combat with full UI
-- **[Milestone 2: Material Collection & Loot System](milestones/milestone-2.md)** - 🚧 In Planning
-- **[Milestone 3: Manual Crafting System](milestones/milestone-3.md)** - 📋 Planned  
-- **[Milestone 4: Shop Management & Sales](milestones/milestone-4.md)** - 📋 Planned
-- **[Milestone 5: Game Polish & Integration](milestones/milestone-5.md)** - 📋 Planned
+- **[Milestone 1: Core Combat & Adventurer System](Milestone-1)** - ✅ COMPLETE - Health-based auto-combat with full UI
+- **[Milestone 2: Material Collection & Loot System](Milestone-2)** - 🚧 In Planning
+- **[Milestone 3: Manual Crafting System](Milestone-3)** - 📋 Planned  
+- **[Milestone 4: Shop Management & Sales](Milestone-4)** - 📋 Planned
+- **[Milestone 5: Game Polish & Integration](Milestone-5)** - 📋 Planned
 
 ### 🔧 Technical Documentation
-- **[Architecture Overview](technical/architecture.md)** - System design and code organization
-- **[Godot C# Best Practices](technical/godot-best-practices.md)** - Coding standards and conventions
-- **[Testing Strategy](technical/testing.md)** - Unit testing approach and coverage
-- **[Performance Guidelines](technical/performance.md)** - Optimization strategies and benchmarks
+- **[Architecture Overview](Architecture)** - System design and code organization
+- **[Godot C# Best Practices](Godot-Best-Practices)** - Coding standards and conventions
+- **[Testing Strategy](Testing)** - Unit testing approach and coverage
+- **[Performance Guidelines](Performance)** - Optimization strategies and benchmarks
 
 ### 🎨 Design Documentation
-- **[UI/UX Design](design/ui-ux.md)** - Interface design principles and component library
-- **[Game Balance](design/game-balance.md)** - Economic models and progression curves
-- **[Art Style Guide](design/art-style.md)** - Visual design standards and asset guidelines
+- **[UI/UX Design](UI-UX-Design)** - Interface design principles and component library
+- **[Game Balance](Game-Balance)** - Economic models and progression curves
+- **[Art Style Guide](Art-Style-Guide)** - Visual design standards and asset guidelines
 
 ## 🎯 Current Status
 
@@ -37,13 +37,13 @@ Welcome to the comprehensive documentation for the Fantasy Shop Keeper game - an
 
 ### For Developers
 1. Clone the repository and checkout the active development branch
-2. Review the [Architecture Overview](technical/architecture.md) and [Godot Best Practices](technical/godot-best-practices.md)
+2. Review the [Architecture Overview](Architecture) and [Godot Best Practices](Godot-Best-Practices)
 3. Run `dotnet test` to verify all tests are passing
-4. Check the current [Milestone 1](milestones/milestone-1.md) implementation status
+4. Check the current [Milestone 1](Milestone-1) implementation status
 
 ### For Contributors
-1. Read the [Game Concept](game-concept.md) to understand the vision
-2. Review the [Development Milestones](development-milestones.md) for upcoming work
+1. Read the [Game Concept](Game-Concept) to understand the vision
+2. Review the [Development Milestones](Development-Milestones) for upcoming work
 3. Check open issues and current development priorities
 4. Follow the established coding standards and testing practices
 
