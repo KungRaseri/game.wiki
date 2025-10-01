@@ -38,39 +38,6 @@ Before advancing to next milestone:
 
 ---
 
-## Milestone 1: Core Combat & Adventurer System
-**Focus: Health-Based Auto-Combat with Complete UI**
-
-### Overview
-Establish the foundational combat system with generic entity management, real-time health-based battles, and comprehensive UI for player interaction. This milestone creates the core game loop of sending adventurers to fight monsters and tracking their progress.
-
-### Core Systems
-- **Generic Combat Entity System**
-  - `CombatEntityStats` with configurable health, damage, and retreat thresholds
-  - `EntityFactory` for creating adventurers and monsters from configurations
-  - `EntityTypes` with predefined configurations (NoviceAdventurer, Goblin, Orc, Troll)
-  - Event-driven health changes and death notifications
-
-- **Combat System**
-  - Real-time health-based auto-combat with damage over time
-  - State machine: Idle → Traveling → Fighting → Retreating/Regenerating
-  - Sequential monster encounters (3 goblins per expedition)
-  - Automatic retreat when adventurer health drops below threshold
-  - Combat logging with timestamps
-
-- **Adventurer Controller**
-  - High-level adventurer management and expedition coordination
-  - Integration between combat system and UI
-  - Status reporting and event propagation
-
-### Supporting Systems
-- **Game Manager**
-  - System lifecycle management and coordination
-  - Event distribution and global state management
-  - Initialization and cleanup orchestration
-
----
-
 ## Project Summary
 
 This structured approach ensures each milestone delivers production-quality features that build toward a polished, complete gaming experience. Each milestone builds upon the previous one, creating a cohesive and engaging idle dungeon crawler and shop keeper game.
@@ -172,6 +139,39 @@ This structured approach ensures each milestone delivers production-quality feat
   - Godot scene loading and C# integration
   - UI event handling and data binding
   - Performance testing for real-time updates
+
+---
+
+## Milestone 1: Core Combat & Adventurer System
+**Focus: Health-Based Auto-Combat with Complete UI**
+
+### Overview
+Establish the foundational combat system with generic entity management, real-time health-based battles, and comprehensive UI for player interaction. This milestone creates the core game loop of sending adventurers to fight monsters and tracking their progress.
+
+### Core Systems
+- **Generic Combat Entity System**
+  - `CombatEntityStats` with configurable health, damage, and retreat thresholds
+  - `EntityFactory` for creating adventurers and monsters from configurations
+  - `EntityTypes` with predefined configurations (NoviceAdventurer, Goblin, Orc, Troll)
+  - Event-driven health changes and death notifications
+
+- **Combat System**
+  - Real-time health-based auto-combat with damage over time
+  - State machine: Idle → Traveling → Fighting → Retreating/Regenerating
+  - Sequential monster encounters (3 goblins per expedition)
+  - Automatic retreat when adventurer health drops below threshold
+  - Combat logging with timestamps
+
+- **Adventurer Controller**
+  - High-level adventurer management and expedition coordination
+  - Integration between combat system and UI
+  - Status reporting and event propagation
+
+### Supporting Systems
+- **Game Manager**
+  - System lifecycle management and coordination
+  - Event distribution and global state management
+  - Initialization and cleanup orchestration
 
 ---
 
