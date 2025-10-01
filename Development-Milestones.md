@@ -349,71 +349,60 @@ Transform collected materials into valuable items through an interactive craftin
 
 ---
 
-## Milestone 4: Shop Management & Sales
-**Focus: Complete Shop Operations & Customer Interaction**
+## Milestone 4: Shop Management & Customer System
 
-### Overview
-Complete the core game loop by implementing the shop management system where players display crafted items, interact with diverse customers, and generate revenue to fund further adventures and upgrades.
+**Status**: 📋 **DETAILED PLANNING COMPLETE**  
+**Dependencies**: Milestones 1-3 complete (⚠️ Milestone 3 completion required)  
+**Focus**: Customer AI, shop layout, economic simulation  
+**Documentation**: [Complete Specification](milestones/Milestone-4.md)
 
-### Core Systems
-- **Shop Management**
-  - `ShopDisplay` with configurable display slots (starting with 3)
-  - `ShopItem` with custom pricing and positioning
-  - Shop layout customization and aesthetic improvements
-  - Inventory integration with drag-and-drop stocking
+Transform collected materials and crafted items into a thriving shop business with comprehensive customer AI and economic simulation.
 
-- **Customer System**
-  - `Customer` AI with distinct personalities and preferences
-  - `CustomerType` variations (Adventurers, Townspeople, Nobles)
-  - Purchase decision algorithms based on item type, price, and customer needs
-  - Customer satisfaction and loyalty tracking
+### Core Systems ✅ **FULLY SPECIFIED**
+- **Shop Management**: 6-slot display system with drag-and-drop stocking, pricing tools, shop customization
+- **Customer AI**: 5 distinct customer types (Novice/Veteran Adventurers, Noble Patrons, Merchant Traders, Townspeople)
+- **Economic Simulation**: Dynamic pricing engine, market demand simulation, competition modeling
+- **Sales Analytics**: Comprehensive dashboard with revenue tracking, customer analytics, performance metrics
 
-- **Economic Engine**
-  - Dynamic pricing with supply/demand fluctuations
-  - Market value calculations based on item rarity and demand
-  - Profit margin tracking and optimization suggestions
-  - Gold management and transaction logging
+### Player Experience ✅ **DESIGNED**
+- Intuitive shop layout with configurable display cases and aesthetic customization
+- Rich customer interactions with personality-driven purchasing, negotiation, and satisfaction systems
+- Strategic pricing decisions with profit margin analysis and market feedback
+- Business growth through shop expansion, reputation building, and customer loyalty programs
+- Economic gameplay balancing supply/demand dynamics with competitive market simulation
 
-## UI Components
+### Technical Implementation ✅ **ARCHITECTED**
+- Advanced Customer AI with personality traits, budget modeling, and decision trees
+- Economic Engine with market simulation, pricing optimization, and competition tracking
+- Shop Management System with display slots, inventory bridging, and customization tools
+- Analytics Dashboard with real-time performance metrics and business intelligence
+- Complete integration architecture with existing inventory, crafting, and save systems
 
-### Shop Layout (`ShopLayout.tscn`)
-- Interactive shop display with 3D item positioning
-- Drag-and-drop zones for item placement
-- Display slot management and expansion options
-- Shop aesthetic customization tools
-- Item arrangement preview and optimization
+### UI Components ✅ **FULLY DESIGNED**
 
-### Customer Interaction (`CustomerInteraction.tscn`)
-- Customer avatar display and dialogue system
-- Purchase confirmation and negotiation interface
-- Customer satisfaction indicators
-- Transaction history and receipt generation
-- Customer preference tracking and notes
+#### Shop Layout Manager (`ShopLayoutManager.tscn`)
+- Interactive 3D/isometric shop visualization with 6 configurable display slots
+- Drag-and-drop item stocking with real-time preview and profit margin display
+- Shop aesthetic customization (colors, lighting, decorations, layout optimization)
+- Customer flow analysis and shop expansion tools
 
-### Sales Dashboard (`SalesDashboard.tscn`)
-- Real-time sales tracking and statistics
-- Profit/loss analysis with trend graphs
-- Popular item tracking and recommendations
-- Daily/weekly sales summaries
-- Performance comparison and benchmarking
+#### Customer Interaction Panel (`CustomerInteraction.tscn`)
+- Dynamic customer avatar with personality indicators and thought bubbles
+- Purchase negotiation interface with haggling mechanics
+- Transaction processing with visual gold exchange and receipt generation
+- Customer satisfaction tracking and loyalty program integration
 
-### Pricing Manager (`PricingManager.tscn`)
-- Bulk pricing tools for inventory items
-- Market value reference and price suggestions
-- Profit margin calculators
-- Automated pricing rules and schedules
-- Dynamic pricing based on demand patterns
+#### Sales Dashboard (`SalesDashboard.tscn`)  
+- Comprehensive analytics: daily/weekly/monthly revenue trends with visual charts
+- Customer demographics analysis and purchase pattern recognition
+- Inventory performance tracking (top sellers, slow movers, turnover rates)
+- Market intelligence reporting with competition analysis and pricing optimization
 
-### Transaction Log (`TransactionLog.tscn`)
-- Detailed sales history with filtering options
-- Customer purchase patterns and preferences
-- Revenue analytics and performance metrics
-- Export capabilities for record keeping
-- Search and filtering for specific transactions
-
-### Shop Customization (`ShopCustomization.tscn`)
-- Interior decoration and layout modification
-- Display case and furniture management
+#### Shop Customization Studio (`ShopCustomization.tscn`)
+- Advanced layout designer with floor plan editing and accessibility optimization
+- Aesthetic controls: color schemes, lighting options, decoration placement
+- Functional upgrades: security systems, storage solutions, customer services
+- 3D preview system with cost calculator and ROI analysis
 - Lighting and ambiance controls
 - Shop expansion planning and visualization
 
