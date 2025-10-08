@@ -9,11 +9,11 @@ Welcome to the comprehensive documentation for the Fantasy Shop Keeper game - an
 - **[Development Milestones](Development-Milestones)** - Complete roadmap with implementation guidelines and quality gates
 
 ### 🏗️ Development Progress
-- **[Milestone 1: Core Combat & Adventurer System](Milestone-1)** - Health-based auto-combat with full UI
-- **[Milestone 2: Material Collection & Loot System](Milestone-2)** - Material collection and inventory management
-- **[Milestone 3: Manual Crafting System](Milestone-3)** - Recipe-based item creation  
-- **[Milestone 4: Shop Management & Sales](Milestone-4)** - Customer interaction and sales
-- **[Milestone 5: Game Polish & Integration](Milestone-5)** - Final polish and integration
+- **[Milestone 1: Core Combat & Adventurer System](Milestone-1)** ✅ **COMPLETE** - Health-based auto-combat with full UI integration
+- **[Milestone 2: Material Collection & Loot System](Milestone-2)** ✅ **COMPLETE** - Comprehensive material collection and inventory management
+- **[Milestone 3: Manual Crafting System](Milestone-3)** ✅ **COMPLETE** - Full CQS architecture with real-time progress tracking
+- **[Milestone 4: Shop Management & Sales](Milestone-4)** 🚧 **NEARLY COMPLETE** - Advanced customer AI and shop management systems
+- **[Milestone 5: Game Polish & Integration](Milestone-5)** 🚀 **READY TO START** - Final integration and production polish
 
 ### 🔧 Technical Documentation
 - **[Architecture Overview](Architecture)** - System design and code organization
