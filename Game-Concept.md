@@ -5,16 +5,37 @@ Idle Dungeon Crawler & Shop Keeper Game
 Fantasy Shop Keeper
 
 ## Core Game Loop
-1. **Send Adventurers** → Dungeons automatically over time
-2. **Collect Loot** → Items return after expedition timers
-3. **Craft & Process** → Manually combine materials into sellable items
-4. **Stock Shop** → Drag items from inventory to shop display
-5. **Sell Items** → Customers buy items automatically
-6. **Earn Gold** → Use profits to upgrade and expand
+
+### Early Game (ShopKeeper Phase)
+1. **Gather Materials** → Player manually clicks to gather basic crafting materials
+2. **Craft Items** → Use basic recipes to create sellable items from gathered materials
+3. **Stock Shop** → Drag crafted items from inventory to shop display
+4. **Sell Items** → Customers buy items automatically
+5. **Earn Gold** → Use profits to progress and unlock adventurer hiring
+
+### Mid-Late Game (Adventurer Management Phase)
+1. **Send Adventurers** → Hire and send adventurers to dungeons automatically over time
+2. **Collect Loot** → Adventurers return with materials and items after expedition timers
+3. **Craft & Process** → Combine materials into more advanced sellable items
+4. **Stock Shop** → Manage inventory and shop display with expanded item variety
+5. **Sell Items** → Customers buy items automatically with dynamic pricing
+6. **Earn Gold** → Use profits to upgrade adventurers, unlock dungeons, and expand operations
 
 ## Simple Game Mechanics
 
-### Adventurer System
+### Progression System
+- **ShopKeeper Phase**: Player starts as the sole gatherer and crafter
+- **Transition Phase**: Earn enough gold and progress to unlock adventurer hiring
+- **Adventurer Management**: Evolve into managing multiple adventurers and complex operations
+- **Progression Gates**: Specific milestones must be reached to unlock new phases and features
+
+### Material Gathering (Early Game)
+- **Manual Gathering**: Player clicks "Gather Materials" button to collect basic resources
+- **Basic Materials**: Wood, Stone, Simple Herbs - common materials for starter recipes
+- **Gathering Time**: Each gather action takes time and yields random amounts of materials
+- **Limited Efficiency**: Manual gathering is slower than adventurer expeditions, encouraging progression
+
+### Adventurer System (Unlocked Later)
 - **Hire Adventurers**: Start with 1, unlock more with gold
 - **Combat System**: Adventurers automatically fight monsters with health-based battles
   - **Adventurer Health**: Each adventurer has max HP (starts at 100, upgradeable)
@@ -28,11 +49,11 @@ Fantasy Shop Keeper
 - **Success Rates**: Higher level adventurers have more health and damage, survive deeper
 
 ### Material & Crafting System
-- **Raw Materials**: Adventurers bring back crafting components (ore, herbs, leather, gems)
+- **Starter Recipes**: Player begins with a small set of basic recipes (to be determined)
 - **Manual Crafting**: Player clicks to combine materials into finished items
-- **Basic Recipes**: Iron Ore + Coal = Iron Sword, Herbs + Bottle = Health Potion
-- **Crafting Time**: Simple items craft instantly, complex items take time
-- **Recipe Discovery**: New recipes unlock as you progress through dungeons
+- **Recipe Progression**: New recipes unlock through game progression and adventurer discoveries
+- **Early Game Focus**: Simple, quick-to-craft items that teach the core crafting mechanics
+- **Advanced Crafting**: Complex items and rare materials become available with adventurer expeditions
 
 ### Dungeon Progression
 - **Linear Dungeons**: Goblin Cave → Dark Forest → Ancient Ruins → Dragon's Lair
@@ -73,14 +94,51 @@ Fantasy Shop Keeper
 - **Notification System**: Alerts when storage is full or major milestones reached
 
 ## Starting Simple - MVP Features
-1. One adventurer with 100 HP, 10 DPS attack power
-2. One dungeon (Goblin Cave) with 3 monsters (20 HP each, 5 DPS each)
-3. Health-based combat: adventurer fights until health drops to 25%, then retreats
-4. Basic materials: Iron Ore, Wood, Herbs (dropped by defeated monsters)
-5. Three simple recipes: Iron Sword, Wooden Shield, Health Potion
-6. Manual crafting with timers for items
-7. Shop with 3 display slots requiring manual drag-and-drop stocking
-8. Combat progresses automatically, player manages crafting and shop stocking
-9. Adventurer regenerates 1 HP per second when not fighting
-10. Click to send adventurers, click to craft, drag to stock shop
+
+### Phase 1: ShopKeeper Basics
+1. Player character with manual "Gather Materials" button
+2. Basic gathering yields: Wood, Stone, Simple Herbs
+3. Starter recipes: [To be determined - 2-3 simple crafting recipes]
+4. Manual crafting with basic timers
+5. Shop with 3 display slots requiring manual drag-and-drop stocking
+6. Basic customer AI that purchases displayed items
+7. Gold accumulation and basic progression tracking
+
+### Phase 2: Adventurer Transition (Unlocked Later)
+1. Unlock adventurer hiring at specific progression milestone
+2. First adventurer with 100 HP, 10 DPS attack power
+3. First dungeon (Goblin Cave) with basic monster encounters
+4. Health-based combat system with retreat mechanics
+5. Adventurer-gathered materials supplement manual gathering
+6. Expanded recipes requiring dungeon-specific materials
+
+### CQS Architecture Integration
+- **Commands**: GatherMaterialsCommand, CraftItemCommand, StockShopCommand, HireAdventurerCommand
+- **Queries**: GetInventoryQuery, GetShopStatusQuery, GetProgressionQuery, GetAdventurerStatusQuery
+- **Events**: MaterialsGathered, ItemCrafted, ItemSold, ProgressionUnlocked
+- **Full utilization** of the tested CQS command/query separation pattern from game start
+
+## Progression Design (To Be Detailed)
+
+### Key Questions to Resolve:
+1. **Adventurer Unlock Criteria**: What specific milestones unlock adventurer hiring?
+   - Gold threshold? Items sold? Time played? Crafting mastery?
+2. **Starter Recipe Selection**: Which 2-3 basic recipes should players begin with?
+   - Materials should be gatherable without adventurers
+   - Items should be appealing to early customers
+   - Recipes should teach core crafting mechanics
+3. **Progression Gates**: How does the player advance through different phases?
+   - Shop upgrade requirements
+   - New recipe unlock conditions
+   - Dungeon accessibility criteria
+4. **Balancing**: How to make manual gathering feel meaningful but encourage progression?
+   - Gathering efficiency vs adventurer efficiency
+   - Early game pacing and satisfaction
+   - Tutorial and learning curve considerations
+
+### Next Steps:
+- Design specific progression milestones and requirements
+- Define starter recipe set and required materials
+- Balance early game economy and player engagement
+- Map out tutorial flow and progression feedback systems
 
