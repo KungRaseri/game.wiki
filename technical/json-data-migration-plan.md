@@ -209,7 +209,7 @@ public class ItemDataService
         // Fallback to hardcoded defaults for critical materials
         return materialId switch
         {
-            "iron_ore" => ItemTypes.IronOre,
+            "ore_iron" => ItemTypes.IronOre,
             "oak_wood" => ItemTypes.OakWood,
             _ => throw new InvalidOperationException($"No fallback for material '{materialId}'")
         };
@@ -224,7 +224,7 @@ public class ItemDataService
   "lastModified": "2025-10-10T00:00:00Z",
   "materials": [
     {
-      "id": "iron_ore",
+      "id": "ore_iron",
       "name": "Iron Ore", 
       "description": "Common metal ore used in basic weapon and armor crafting.",
       "baseValue": 2,
@@ -257,7 +257,7 @@ public class ItemDataService
 ```csharp
 // Game.Items.Data.ItemTypes
 public static MaterialConfig IronOre { get; } = new(
-    ItemId: "material_iron_ore",
+    ItemId: "material_ore_iron",
     Name: "Iron Ore", 
     Description: "Raw iron ore, can be smelted into ingots.",
     BaseValue: 5,
