@@ -1,26 +1,49 @@
 # Tutorial Flow - Visual Reference
 
-## Tutorial Flow Diagram
+## Game Start Flow
 
+```mermaid
+flowchart TD
+    Start([🎮 GAME START]) --> Check{First Launch?}
+    Check -->|Yes| Tutorial[📚 Tutorial Begins]
+    Check -->|No| MainGame[🎮 Main Game<br/>Free Play]
+    
+    style Start fill:#3498db,stroke:#2c3e50,color:#fff
+    style Tutorial fill:#27ae60,stroke:#2c3e50,color:#fff
+    style MainGame fill:#f39c12,stroke:#2c3e50,color:#fff
 ```
-┌─────────────────────────────────────────────────────────────────────────┐
-│                         🎮 GAME START                                    │
-│                              ↓                                           │
-│                    ┌─────────────────────┐                              │
-│                    │  First Launch?      │                              │
-│                    └─────────────────────┘                              │
-│                       ↙Yes          No↘                                 │
-│              ┌──────────┐              ┌──────────────┐                 │
-│              │ Tutorial │              │ Main Game    │                 │
-│              │ Begins   │              │ (Free Play)  │                 │
-│              └──────────┘              └──────────────┘                 │
-└─────────────────────────────────────────────────────────────────────────┘
 
-┌─────────────────────────────────────────────────────────────────────────┐
-│                      📚 TUTORIAL SEQUENCE                                │
-└─────────────────────────────────────────────────────────────────────────┘
+## Tutorial Sequence Flow
 
-Step 1: Welcome & Introduction
+```mermaid
+flowchart TD
+    Start([📚 TUTORIAL START]) --> Step1[Step 1: Welcome & Introduction]
+    Step1 --> Step2[Step 2: Manual Gathering<br/>Complete 3 gathers]
+    Step2 --> Step3[Step 3: View Inventory & Recipe Book]
+    Step3 --> Step4[Step 4: Craft First Item<br/>Simple Health Potion]
+    Step4 --> Step5[Step 5: Stock Your Shop]
+    Step5 --> Step6[Step 6: First Sale]
+    Step6 --> Step7[Step 7: Show Progression Goals]
+    Step7 --> FreePlay([🎮 FREE PLAY - PHASE 1])
+    FreePlay --> Complete{All Milestones<br/>Complete?}
+    Complete -->|Yes| Phase2([🎊 PHASE 2 UNLOCKED])
+    Complete -->|No| FreePlay
+    
+    style Start fill:#3498db,stroke:#2c3e50,color:#fff
+    style Step1 fill:#9b59b6,stroke:#2c3e50,color:#fff
+    style Step2 fill:#9b59b6,stroke:#2c3e50,color:#fff
+    style Step3 fill:#9b59b6,stroke:#2c3e50,color:#fff
+    style Step4 fill:#9b59b6,stroke:#2c3e50,color:#fff
+    style Step5 fill:#9b59b6,stroke:#2c3e50,color:#fff
+    style Step6 fill:#9b59b6,stroke:#2c3e50,color:#fff
+    style Step7 fill:#9b59b6,stroke:#2c3e50,color:#fff
+    style FreePlay fill:#27ae60,stroke:#2c3e50,color:#fff
+    style Phase2 fill:#e74c3c,stroke:#2c3e50,color:#fff
+```
+
+## Detailed Tutorial Steps
+
+### Step 1: Welcome & Introduction
 ┌────────────────────────────────────────┐
 │ 👋 Welcome Dialog                      │
 │ ┌────────────────────────────────────┐ │
@@ -147,342 +170,343 @@ Step 6: First Sale
 │ └────────────────────────────────────┘ │
 └────────────────────────────────────────┘
          
-Step 7: Tutorial Complete - Show Goals
-┌────────────────────────────────────────┐
-│ 🎓 Tutorial Complete!                  │
-│ ┌────────────────────────────────────┐ │
-│ │ You've learned the basics!         │ │
-│ │                                    │ │
-│ │ 🎯 NEXT GOAL:                      │ │
-│ │ Unlock Adventurer Management       │ │
-│ │                                    │ │
-│ │ Progress:                          │ │
-│ │ ✅ Gather 3 material types (3/3)  │ │
-│ │ ⏳ Craft 5 items (1/5)             │ │
-│ │ ⏳ Make 3 sales (1/3)              │ │
-│ │ ⏳ Earn 100 gold (5/100)           │ │
-│ │                                    │ │
-│ │ [Continue]                         │ │
-│ └────────────────────────────────────┘ │
-└────────────────────────────────────────┘
-         ↓ (Player clicks Continue)
-         
-┌─────────────────────────────────────────────────────────────────────────┐
-│                    🎮 FREE PLAY - PHASE 1                                │
-│                                                                          │
-│  Player now has full control of all systems:                            │
-│  • Manual gathering (unlimited)                                         │
-│  • Crafting (3 starter recipes + more unlock later)                    │
-│  • Shop management (6 display slots)                                    │
-│  • Customer AI (automatic visits)                                       │
-│                                                                          │
-│  Progression Tracker visible:                                           │
-│  ┌────────────────────────────────────────┐                            │
-│  │ 🎯 Ready for Adventure                 │                            │
-│  │ ✅ Gather 3 material types (3/3)       │                            │
-│  │ ⏳ Craft 5 items (1/5)                 │                            │
-│  │ ⏳ Make 3 sales (1/3)                  │                            │
-│  │ ⏳ Earn 100 gold (5/100)               │                            │
-│  └────────────────────────────────────────┘                            │
-└─────────────────────────────────────────────────────────────────────────┘
-         ↓ (Player continues playing)
-         ↓ (All requirements met)
-         
-┌─────────────────────────────────────────────────────────────────────────┐
-│                  🎊 PHASE 2 UNLOCKED! 🎊                                 │
-│                                                                          │
-│ ┌───────────────────────────────────────────────────────────────────┐   │
-│ │ ✨ CONGRATULATIONS! ✨                                            │   │
-│ │                                                                   │   │
-│ │ You've unlocked ADVENTURER MANAGEMENT!                           │   │
-│ │                                                                   │   │
-│ │ Hire adventurers to explore dangerous dungeons                   │   │
-│ │ and collect rare materials!                                      │   │
-│ │                                                                   │   │
-│ │ New features:                                                    │   │
-│ │ • Hire Adventurers                                               │   │
-│ │ • Send on Expeditions                                            │   │
-│ │ • Collect Dungeon Loot                                           │   │
-│ │ • Unlock Advanced Recipes                                        │   │
-│ │                                                                   │   │
-│ │ [Visit Adventurer Tab]                                           │   │
-│ └───────────────────────────────────────────────────────────────────┘   │
-└─────────────────────────────────────────────────────────────────────────┘
-         ↓ (Player clicks)
-         
-┌─────────────────────────────────────────────────────────────────────────┐
-│               🗡️ ADVENTURER TUTORIAL (PHASE 2)                          │
-│                                                                          │
-│  Optional tutorial for adventure system:                                │
-│  1. Hire first adventurer (50 gold)                                     │
-│  2. Send to Goblin Cave                                                 │
-│  3. Monitor expedition progress                                         │
-│  4. Collect loot on return                                              │
-│  5. Unlock new recipes with rare materials                              │
-│                                                                          │
-│  (Can skip if player prefers to explore on their own)                   │
-└─────────────────────────────────────────────────────────────────────────┘
+### Step 7: Tutorial Complete - Show Goals
+
 ```
+🎓 Tutorial Complete!
+┌────────────────────────────────────┐
+│ You've learned the basics!         │
+│                                    │
+│ 🎯 NEXT GOAL:                      │
+│ Unlock Adventurer Management       │
+│                                    │
+│ Progress:                          │
+│ ✅ Gather 3 material types (3/3)  │
+│ ⏳ Craft 5 items (1/5)             │
+│ ⏳ Make 3 sales (1/3)              │
+│ ⏳ Earn 100 gold (5/100)           │
+│                                    │
+│ [Continue]                         │
+└────────────────────────────────────┘
+```
+
+### Free Play - Phase 1
+
+**Player now has full control of all systems:**
+- Manual gathering (unlimited)
+- Crafting (3 starter recipes + more unlock later)
+- Shop management (6 display slots)
+- Customer AI (automatic visits)
+
+**Progression Tracker visible:**
+- 🎯 Ready for Adventure
+- ✅ Gather 3 material types (3/3)
+- ⏳ Craft 5 items (1/5)
+- ⏳ Make 3 sales (1/3)
+- ⏳ Earn 100 gold (5/100)
+
+### Phase 2 Unlocked
+
+```
+🎊 PHASE 2 UNLOCKED! 🎊
+
+✨ CONGRATULATIONS! ✨
+
+You've unlocked ADVENTURER MANAGEMENT!
+
+Hire adventurers to explore dangerous dungeons
+and collect rare materials!
+
+New features:
+• Hire Adventurers
+• Send on Expeditions
+• Collect Dungeon Loot
+• Unlock Advanced Recipes
+
+[Visit Adventurer Tab]
+```
+
+### Adventurer Tutorial (Phase 2 - Optional)
+
+1. Hire first adventurer (50 gold)
+2. Send to Goblin Cave
+3. Monitor expedition progress
+4. Collect loot on return
+5. Unlock new recipes with rare materials
+
+*(Can skip if player prefers to explore on their own)*
 
 ---
 
 ## UI State Diagram
 
-```
-┌─────────────────────────────────────────────────────────────────────────┐
-│                        UI ELEMENT STATES                                 │
-└─────────────────────────────────────────────────────────────────────────┘
-
-Tutorial Active: Step N
-├─ Active Elements (Highlighted, Interactable)
-│  └─ Current step target (button, panel, etc.)
-│
-├─ Locked Elements (Dimmed, Non-interactable)
-│  ├─ All tabs except current focus
-│  ├─ Settings
-│  ├─ Skip tutorial button (first playthrough only)
-│  └─ Advanced features
-│
-└─ Tutorial Overlay (Modal)
-   ├─ Step title
-   ├─ Instructions text
-   ├─ Character portrait (optional)
-   ├─ Progress indicator (Step N/7)
-   └─ "Continue" button (appears when step complete)
-
-Tutorial Complete: Free Play (Phase 1)
-├─ All UI Elements (Unlocked)
-│  ├─ Gather Materials button
-│  ├─ Inventory tab
-│  ├─ Recipe Book tab
-│  ├─ Shop tab
-│  ├─ Crafting panel
-│  └─ Settings
-│
-├─ Locked Elements (Until Phase 2)
-│  └─ Adventurers tab (grayed out with lock icon)
-│
-└─ Persistent UI
-   ├─ Progression Tracker (top-right)
-   ├─ Gold Counter (top-left)
-   └─ Toast Notifications (bottom-right)
-
-Phase 2 Unlocked: Free Play (Phase 2)
-├─ All UI Elements (Unlocked)
-│  ├─ Everything from Phase 1
-│  └─ Adventurers tab ✨ (newly unlocked, pulsing)
-│
-└─ Optional Adventure Tutorial Overlay
-   └─ Same structure as Phase 1 tutorial
+```mermaid
+stateDiagram-v2
+    [*] --> TutorialActive
+    
+    TutorialActive --> TutorialComplete: Complete All 7 Steps
+    TutorialComplete --> FreePlayPhase1: Player Clicks Continue
+    FreePlayPhase1 --> Phase2Unlocked: Milestones Complete
+    Phase2Unlocked --> [*]
+    
+    state TutorialActive {
+        [*] --> HighlightedElement
+        HighlightedElement --> LockedElements
+        LockedElements --> TutorialOverlay
+        
+        note right of HighlightedElement
+            Current step target
+            (button, panel, etc.)
+        end note
+        
+        note right of LockedElements
+            - All tabs except current focus
+            - Settings
+            - Skip tutorial button
+            - Advanced features
+        end note
+        
+        note right of TutorialOverlay
+            - Step title
+            - Instructions text
+            - Character portrait
+            - Progress indicator (Step N/7)
+            - Continue button
+        end note
+    }
+    
+    state FreePlayPhase1 {
+        [*] --> UnlockedElements
+        UnlockedElements --> LockedPhase2
+        LockedPhase2 --> PersistentUI
+        
+        note right of UnlockedElements
+            - Gather Materials button
+            - Inventory tab
+            - Recipe Book tab
+            - Shop tab
+            - Crafting panel
+            - Settings
+        end note
+        
+        note right of LockedPhase2
+            Adventurers tab
+            (grayed out with lock icon)
+        end note
+        
+        note right of PersistentUI
+            - Progression Tracker (top-right)
+            - Gold Counter (top-left)
+            - Toast Notifications (bottom-right)
+        end note
+    }
+    
+    state Phase2Unlocked {
+        [*] --> AllFeatures
+        AllFeatures --> OptionalTutorial
+        
+        note right of AllFeatures
+            Everything from Phase 1 +
+            Adventurers tab ✨
+            (newly unlocked, pulsing)
+        end note
+    }
 ```
 
 ---
 
 ## User Interaction Flow
 
-```
-Player Actions                      System Response
-─────────────────                   ───────────────
-
-[Game Launches]
-      │
-      ├─ Check: First Launch?
-      │         │
-      │         ├─ Yes → Start Tutorial
-      │         │
-      │         └─ No  → Load Main Game
-      │
-      ↓
-[Tutorial Begins]
-      │
-      ├─ Show Welcome Dialog ─────→ Display overlay
-      │                             Highlight [Gather]
-      ↓
-[Click Gather Button]
-      │
-      ├─ Start Gather (3s) ───────→ Show progress bar
-      │                             Play gathering animation
-      ↓
-[Gather Completes]
-      │
-      ├─ Receive Materials ───────→ Toast: "Found: Wood x2"
-      │                             Add to inventory
-      │                             Track progress (1/3)
-      ↓
-[Repeat 2x More]
-      │
-      ├─ 3rd Gather Complete ─────→ Tutorial Step 2 Complete
-      │                             Show next instructions
-      ↓
-[Open Inventory]
-      │
-      ├─ View Materials ──────────→ Display inventory list
-      │                             Highlight Recipe Book
-      ↓
-[Open Recipe Book]
-      │
-      ├─ View Recipes ────────────→ Show 3 starter recipes
-      │                             Highlight Health Potion
-      ↓
-[Select Recipe]
-      │
-      ├─ View Requirements ───────→ Check vs inventory
-      │                             Highlight [Craft] button
-      ↓
-[Click Craft]
-      │
-      ├─ Start Crafting (10s) ────→ Progress bar
-      │                             Can still gather
-      ↓
-[Crafting Completes]
-      │
-      ├─ Item Crafted ────────────→ Toast: "Crafted: Health Potion"
-      │                             Add to inventory
-      │                             Track milestone (1/5)
-      ↓
-[Open Shop]
-      │
-      ├─ View Empty Display ──────→ Show 6 empty slots
-      │                             Highlight inventory item
-      ↓
-[Drag Item to Slot]
-      │
-      ├─ Item Placed ─────────────→ Item visible on display
-      │                             Set price (5g)
-      ↓
-[Tutorial Spawns Customer]
-      │
-      ├─ Customer Arrives ────────→ Walk animation
-      │                             Browse display
-      │                             Think animation (2s)
-      ↓
-[Customer Buys Item]
-      │
-      ├─ Sale Complete ───────────→ Item removed from display
-      │                             +5 gold animation
-      │                             Track milestone (1/3, 5/100)
-      │                             Celebration toast
-      ↓
-[Show Progression Goals]
-      │
-      ├─ Tutorial Complete ───────→ Show milestone requirements
-      │                             Unlock free play
-      │                             Show progression tracker
-      ↓
-[Continue Free Play]
-      │
-      ├─ Player Actions... ───────→ System responses...
-      │                             Track all progress
-      │                             Update progression UI
-      ↓
-[All Milestones Met]
-      │
-      ├─ Phase 2 Unlock ──────────→ Celebration overlay
-      │                             Unlock Adventurer tab
-      │                             Optional: Adventure tutorial
-      ↓
-[New Features Available]
+```mermaid
+sequenceDiagram
+    participant Player
+    participant UI
+    participant Tutorial
+    participant Systems
+    
+    Player->>UI: Game Launches
+    UI->>Tutorial: Check First Launch?
+    alt First Launch
+        Tutorial->>UI: Start Tutorial
+        UI->>Player: Show Welcome Dialog
+    else Not First Launch
+        Tutorial->>UI: Load Main Game
+        UI->>Player: Show Free Play
+    end
+    
+    Note over Player,Systems: Tutorial Step 1: Welcome
+    Player->>UI: Click Gather Button
+    UI->>Systems: Start Gathering
+    Systems-->>UI: Show Progress Bar
+    Systems-->>Player: Play Animation
+    
+    Note over Player,Systems: Gathering Complete
+    Systems->>UI: Materials Gathered
+    UI->>Player: Toast: "Found: Wood x2"
+    Tutorial->>Tutorial: Track Progress (1/3)
+    
+    Note over Player,Systems: Tutorial Step 2: Inventory
+    Player->>UI: Open Inventory
+    UI->>Player: Display Materials
+    UI->>Player: Highlight Recipe Book
+    
+    Note over Player,Systems: Tutorial Step 3: Crafting
+    Player->>UI: Select Recipe
+    UI->>Player: Show Requirements
+    Player->>UI: Click Craft
+    UI->>Systems: Start Crafting
+    Systems-->>Player: Show Progress Bar
+    
+    Note over Player,Systems: Crafting Complete
+    Systems->>UI: Item Crafted
+    UI->>Player: Toast: "Crafted: Health Potion"
+    Tutorial->>Tutorial: Track Milestone (1/5)
+    
+    Note over Player,Systems: Tutorial Step 4: Shop
+    Player->>UI: Open Shop
+    UI->>Player: Show Empty Display
+    Player->>UI: Drag Item to Slot
+    UI->>Player: Item Displayed (5g)
+    
+    Note over Player,Systems: Tutorial Step 5: First Sale
+    Tutorial->>Systems: Spawn Customer
+    Systems->>UI: Customer Arrives
+    UI->>Player: Walk Animation
+    Systems->>UI: Customer Purchases
+    UI->>Player: +5 Gold Animation
+    Tutorial->>Tutorial: Track Milestones
+    
+    Note over Player,Systems: Tutorial Complete
+    Tutorial->>UI: Show Progression Goals
+    UI->>Player: Display Milestone Tracker
+    Player->>UI: Continue to Free Play
+    
+    Note over Player,Systems: Free Play Loop
+    loop Until Milestones Complete
+        Player->>Systems: Various Actions
+        Systems->>Tutorial: Track Progress
+        Tutorial->>UI: Update Tracker
+        UI->>Player: Show Progress
+    end
+    
+    Note over Player,Systems: Phase 2 Unlock
+    Tutorial->>UI: All Milestones Met
+    UI->>Player: Celebration Overlay
+    UI->>Player: Unlock Adventurer Tab
 ```
 
 ---
 
 ## Progression Tracker States
 
+```mermaid
+gantt
+    title Progression to Phase 2 Unlock
+    dateFormat X
+    axisFormat %s
+
+    section Materials
+    Gather 3 Types :done, m1, 0, 3
+    
+    section Crafting
+    Craft 5 Items :active, c1, 0, 1
+    Remaining Items :c2, 1, 5
+    
+    section Sales
+    Make 3 Sales :active, s1, 0, 1
+    Remaining Sales :s2, 1, 3
+    
+    section Gold
+    Earn 100 Gold :active, g1, 0, 5
+    Remaining Gold :g2, 5, 100
 ```
-Step 1: Tutorial Complete
-┌────────────────────────────────────┐
-│ 🎯 NEXT: Ready for Adventure       │
-├────────────────────────────────────┤
-│ ✅ Gather 3 types      (3/3) 100%  │
-│ 🔲 Craft 5 items       (1/5)  20%  │
-│ 🔲 Make 3 sales        (1/3)  33%  │
-│ 🔲 Earn 100 gold       (5/100) 5%  │
-└────────────────────────────────────┘
 
-Step 2: Midway Progress
-┌────────────────────────────────────┐
-│ 🎯 NEXT: Ready for Adventure       │
-├────────────────────────────────────┤
-│ ✅ Gather 3 types      (3/3) 100%  │
-│ ✅ Craft 5 items       (5/5) 100%  │
-│ 🟨 Make 3 sales        (2/3)  67%  │
-│ 🔲 Earn 100 gold      (47/100) 47% │
-└────────────────────────────────────┘
+### Progression States (Text)
 
-Step 3: All Complete!
-┌────────────────────────────────────┐
-│ ✅ Ready for Adventure - COMPLETE! │
-├────────────────────────────────────┤
-│ ✅ Gather 3 types     (3/3) 100%   │
-│ ✅ Craft 5 items      (5/5) 100%   │
-│ ✅ Make 3 sales       (3/3) 100%   │
-│ ✅ Earn 100 gold    (100/100) 100% │
-│                                    │
-│ 🎊 PHASE 2 UNLOCKING... 🎊         │
-└────────────────────────────────────┘
+**Step 1: Tutorial Complete**
+```
+🎯 NEXT: Ready for Adventure
+├─ ✅ Gather 3 types      (3/3) 100%
+├─ 🔲 Craft 5 items       (1/5)  20%
+├─ 🔲 Make 3 sales        (1/3)  33%
+└─ 🔲 Earn 100 gold       (5/100) 5%
+```
+
+**Step 2: Midway Progress**
+```
+🎯 NEXT: Ready for Adventure
+├─ ✅ Gather 3 types      (3/3) 100%
+├─ ✅ Craft 5 items       (5/5) 100%
+├─ 🟨 Make 3 sales        (2/3)  67%
+└─ 🔲 Earn 100 gold      (47/100) 47%
+```
+
+**Step 3: All Complete!**
+```
+✅ Ready for Adventure - COMPLETE!
+├─ ✅ Gather 3 types     (3/3) 100%
+├─ ✅ Craft 5 items      (5/5) 100%
+├─ ✅ Make 3 sales       (3/3) 100%
+└─ ✅ Earn 100 gold    (100/100) 100%
+
+🎊 PHASE 2 UNLOCKING... 🎊
 ```
 
 ---
 
 ## Event Flow Diagram
 
-```
-Tutorial System Events
-━━━━━━━━━━━━━━━━━━━━━━
-
-TutorialManager
-    │
-    ├─→ TutorialStarted ─────────────→ UI: Show overlay
-    │                                   GameManager: Pause background systems
-    │
-    ├─→ TutorialStepChanged ─────────→ UI: Update instructions
-    │                                   UI: Highlight elements
-    │
-    ├─→ TutorialStepCompleted ───────→ UI: Show success animation
-    │                                   ProgressionManager: Track milestone
-    │
-    └─→ TutorialCompleted ───────────→ UI: Hide overlay
-                                        GameManager: Resume all systems
-                                        SaveManager: Mark tutorial complete
-
-Progression System Events
-━━━━━━━━━━━━━━━━━━━━━━━━━
-
-ProgressionManager
-    │
-    ├─→ ProgressUpdated ─────────────→ UI: Update tracker display
-    │                                   SaveManager: Auto-save progress
-    │
-    ├─→ MilestoneCompleted ──────────→ UI: Show celebration toast
-    │                                   AudioManager: Play success sound
-    │
-    └─→ PhaseAdvanced ───────────────→ UI: Show unlock overlay
-                                        GameManager: Unlock new features
-                                        TutorialManager: Start Phase 2 tutorial (optional)
-
-Integration Events
-━━━━━━━━━━━━━━━━━━
-
-GatheringSystem
-    │
-    └─→ MaterialsGathered ───────────→ TutorialManager: RecordGatherAction()
-                                        ProgressionManager: RecordMaterialsGathered()
-                                        UI: Show toast notification
-
-CraftingSystem
-    │
-    └─→ CraftingCompleted ───────────→ TutorialManager: RecordCraftAction()
-                                        ProgressionManager: RecordItemCrafted()
-                                        UI: Show completion toast
-
-ShopSystem
-    │
-    ├─→ ItemStocked ─────────────────→ TutorialManager: RecordStockAction()
-    │                                   UI: Update display
-    │
-    └─→ SaleCompleted ───────────────→ TutorialManager: RecordSaleAction()
-                                        ProgressionManager: RecordSale(gold)
-                                        UI: Show sale animation
+```mermaid
+graph TB
+    subgraph TutorialSystem["Tutorial System Events"]
+        TM[TutorialManager]
+        TM -->|TutorialStarted| TS1[UI: Show overlay]
+        TM -->|TutorialStarted| TS2[GameManager: Pause background]
+        TM -->|TutorialStepChanged| TC1[UI: Update instructions]
+        TM -->|TutorialStepChanged| TC2[UI: Highlight elements]
+        TM -->|TutorialStepCompleted| TSC1[UI: Success animation]
+        TM -->|TutorialStepCompleted| TSC2[ProgressionManager: Track]
+        TM -->|TutorialCompleted| TCO1[UI: Hide overlay]
+        TM -->|TutorialCompleted| TCO2[GameManager: Resume systems]
+        TM -->|TutorialCompleted| TCO3[SaveManager: Mark complete]
+    end
+    
+    subgraph ProgressionSystem["Progression System Events"]
+        PM[ProgressionManager]
+        PM -->|ProgressUpdated| PU1[UI: Update tracker]
+        PM -->|ProgressUpdated| PU2[SaveManager: Auto-save]
+        PM -->|MilestoneCompleted| MC1[UI: Celebration toast]
+        PM -->|MilestoneCompleted| MC2[AudioManager: Success sound]
+        PM -->|PhaseAdvanced| PA1[UI: Unlock overlay]
+        PM -->|PhaseAdvanced| PA2[GameManager: Unlock features]
+        PM -->|PhaseAdvanced| PA3[TutorialManager: Start Phase 2]
+    end
+    
+    subgraph GameSystems["Integration Events"]
+        GS[GatheringSystem]
+        CS[CraftingSystem]
+        SS[ShopSystem]
+        
+        GS -->|MaterialsGathered| GE1[TutorialManager: RecordGather]
+        GS -->|MaterialsGathered| GE2[ProgressionManager: RecordMaterials]
+        GS -->|MaterialsGathered| GE3[UI: Toast notification]
+        
+        CS -->|CraftingCompleted| CE1[TutorialManager: RecordCraft]
+        CS -->|CraftingCompleted| CE2[ProgressionManager: RecordItem]
+        CS -->|CraftingCompleted| CE3[UI: Completion toast]
+        
+        SS -->|ItemStocked| SE1[TutorialManager: RecordStock]
+        SS -->|ItemStocked| SE2[UI: Update display]
+        SS -->|SaleCompleted| SE3[TutorialManager: RecordSale]
+        SS -->|SaleCompleted| SE4[ProgressionManager: RecordSale]
+        SS -->|SaleCompleted| SE5[UI: Sale animation]
+    end
+    
+    style TM fill:#9b59b6,stroke:#2c3e50,color:#fff
+    style PM fill:#27ae60,stroke:#2c3e50,color:#fff
+    style GS fill:#3498db,stroke:#2c3e50,color:#fff
+    style CS fill:#3498db,stroke:#2c3e50,color:#fff
+    style SS fill:#3498db,stroke:#2c3e50,color:#fff
 ```
 
 ---
@@ -518,8 +542,30 @@ Progress Bar Fill: #3498DB (Blue)
 
 ---
 
-**Document Version**: 1.1  
+## Change Log
+
+### Version 1.2 (October 15, 2025)
+- Converted ASCII diagrams to Mermaid diagrams
+- Added sequence diagram for user interaction flow
+- Added state diagram for UI states
+- Added event flow diagram with subgraphs
+- Added Gantt chart for progression tracking
+- Improved visual hierarchy and readability
+
+### Version 1.1 (October 15, 2025)
+- Removed time-based constraints
+- Focus on quality over duration
+- Time-independent implementation approach
+
+### Version 1.0 (October 15, 2025)
+- Initial creation with ASCII art diagrams
+
+---
+
+**Document Version**: 1.2  
 **Last Updated**: October 15, 2025  
 **Author**: Development Team  
 **Purpose**: Visual reference for tutorial implementation  
 **Note**: Time-independent design - focus on player understanding and smooth flow
+
+> 💡 **Tip**: These Mermaid diagrams can be rendered in most modern Markdown viewers including GitHub, VS Code with Markdown Preview Enhanced, and documentation sites like Docusaurus.
