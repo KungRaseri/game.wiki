@@ -1,6 +1,16 @@
-# Fantasy Shop Keeper - Development Milestones
-
-## Implementation Guidelines
+# Fantasy Shop Keeper - Development Mileston### Development Timeline
+- **Milestone 1**: ✅ **COMPLETE** - Core combat foundation with UI (comprehensive test coverage)
+- **Milestone 2**: ✅ **COMPLETE** - Material collection and inventory systems (fully implemented)
+- **Milestone 3**: ✅ **COMPLETE** - Crafting and item creation mechanics (fully functional with CQS architecture)
+- **Milestone 4**: 🚧 **NEARLY COMPLETE** - Shop management and customer systems (customer AI, shop management, UI fully implemented)
+- **Milestone 4.5**: 📋 **PLANNED** - Tutorial and Early Game Experience ⚡ HIGH PRIORITY
+  - See [Tutorial Implementation Plan](./milestones/Tutorial-Implementation-Summary.md)
+  - 7-step interactive tutorial (8-10 minutes)
+  - Phase 1: ShopKeeper basics (manual gathering, crafting, sales)
+  - Phase 2 unlock: Adventurer Management transition
+  - Estimated: 2-3 weeks implementation
+- **Milestone 5**: 📋 **READY TO START** - Game polish, progression, and final integration
+  - Event-driven health changes and death notifications# Implementation Guidelines
 
 ### Milestone Completion Criteria
 Each milestone must achieve:
