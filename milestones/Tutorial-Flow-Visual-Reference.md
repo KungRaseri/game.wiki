@@ -44,153 +44,282 @@ flowchart TD
 ## Detailed Tutorial Steps
 
 ### Step 1: Welcome & Introduction
-┌────────────────────────────────────────┐
-│ 👋 Welcome Dialog                      │
-│ ┌────────────────────────────────────┐ │
-│ │ "Welcome to your shop!"            │ │
-│ │                                    │ │
-│ │ Click "Gather Materials" to begin  │ │
-│ └────────────────────────────────────┘ │
-│            ↓                           │
-│     [Gather Materials]  ← Highlighted  │
-└────────────────────────────────────────┘
-         ↓ (Player clicks)
-         
-Step 2: Manual Gathering
-┌────────────────────────────────────────┐
-│ 🌲 Gathering in Progress               │
-│ ┌────────────────────────────────────┐ │
-│ │ [=====>    ] Gathering...          │ │
-│ └────────────────────────────────────┘ │
-│         ↓ (Complete)                   │
-│ ┌────────────────────────────────────┐ │
-│ │ ✅ You found: Wood x2              │ │
-│ └────────────────────────────────────┘ │
-│ "Gather 2 more times" (Progress: 1/3) │
-└────────────────────────────────────────┘
-         ↓ (Repeat 2 more times)
-         ↓ (Total: 3 gathers)
-         
-Step 3: View Inventory & Recipe Book
-┌────────────────────────────────────────┐
-│ "Open your Inventory"                  │
-│ [Inventory] ← Highlighted              │
-└────────────────────────────────────────┘
-         ↓ (Player opens)
-┌────────────────────────────────────────┐
-│ 📦 Inventory                           │
-│ ┌────────────────────────────────────┐ │
-│ │ Wood x2                            │ │
-│ │ Stone x1                           │ │
-│ │ Simple Herbs x1                    │ │
-│ └────────────────────────────────────┘ │
-│ "Now open Recipe Book"                 │
-│ [Recipe Book] ← Highlighted            │
-└────────────────────────────────────────┘
-         ↓ (Player opens)
-┌────────────────────────────────────────┐
-│ 📖 Recipe Book                         │
-│ ┌────────────────────────────────────┐ │
-│ │ ✅ Simple Health Potion ← Select   │ │
-│ │ ✅ Wooden Training Sword           │ │
-│ │ ✅ Stone Amulet                    │ │
-│ └────────────────────────────────────┘ │
-│ "Select Simple Health Potion"          │
-└────────────────────────────────────────┘
-         ↓ (Player selects)
-         
-Step 4: Craft First Item
-┌────────────────────────────────────────┐
-│ 🛠️ Simple Health Potion               │
-│ Requirements:                          │
-│ • Simple Herbs x1  ✅                  │
-│ • Water x1         ✅                  │
-│                                        │
-│ [Craft] ← Highlighted                  │
-└────────────────────────────────────────┘
-         ↓ (Player clicks Craft)
-┌────────────────────────────────────────┐
-│ ⏱️ Crafting: Simple Health Potion     │
-│ [========>  ] Crafting...              │
-│                                        │
-│ "Gather more materials while waiting" │
-│ [Gather Materials] ← Can still click   │
-└────────────────────────────────────────┘
-         ↓ (Wait for completion)
-┌────────────────────────────────────────┐
-│ ✅ Crafting Complete!                  │
-│ Simple Health Potion x1 → Inventory    │
-└────────────────────────────────────────┘
-         
-Step 5: Stock Your Shop
-┌────────────────────────────────────────┐
-│ "Open Shop panel"                      │
-│ [Shop] ← Highlighted                   │
-└────────────────────────────────────────┘
-         ↓ (Player opens)
-┌────────────────────────────────────────┐
-│ 🏪 Shop Display (6 slots)              │
-│ ┌──┬──┬──┬──┬──┬──┐                   │
-│ │  │  │  │  │  │  │ ← Empty slots      │
-│ └──┴──┴──┴──┴──┴──┘                   │
-│                                        │
-│ Inventory:                             │
-│ [💚 Health Potion] ← Drag this         │
-└────────────────────────────────────────┘
-         ↓ (Player drags)
-┌────────────────────────────────────────┐
-│ 🏪 Shop Display                        │
-│ ┌──┬──┬──┬──┬──┬──┐                   │
-│ │💚│  │  │  │  │  │                   │
-│ │5g│  │  │  │  │  │                   │
-│ └──┴──┴──┴──┴──┴──┘                   │
-│ ✅ Item displayed!                     │
-└────────────────────────────────────────┘
-         
-Step 6: First Sale
-┌────────────────────────────────────────┐
-│ 🚶 Customer Approaching...             │
-│ [Customer sprite walks to shop]        │
-└────────────────────────────────────────┘
-         ↓ (Customer arrives)
-┌────────────────────────────────────────┐
-│ 🤔 Customer browsing...                │
-│ 💭 "I need a health potion!"           │
-│                                        │
-│ [Thinking animation]                   │
-└────────────────────────────────────────┘
-         ↓ (Decision made)
-┌────────────────────────────────────────┐
-│ 💰 Sale Complete!                      │
-│ Simple Health Potion → Customer        │
-│ 5 Gold → Your Treasury                 │
-│                                        │
-│ ┌────────────────────────────────────┐ │
-│ │ 🎉 First Sale! +5 Gold             │ │
-│ └────────────────────────────────────┘ │
-└────────────────────────────────────────┘
-         
+
+**Player Experience:**
+
+```mermaid
+flowchart TD
+    Welcome["<b>👋 Welcome Dialog</b><br/>━━━━━━━━━━━━━━━━━━━━<br/>Welcome to your shop!<br/><br/>Click 'Gather Materials' to begin<br/>━━━━━━━━━━━━━━━━━━━━"]
+    GatherBtn[["<b>🌲 Gather Materials</b><br/>(Highlighted & Pulsing)"]]
+    OtherUI["Other UI Elements<br/>(Dimmed)"]
+    
+    Welcome --> GatherBtn
+    Welcome -.dimmed.-> OtherUI
+    
+    style Welcome fill:#3498db,stroke:#2c3e50,color:#fff,stroke-width:3px
+    style GatherBtn fill:#2ecc71,stroke:#27ae60,color:#fff,stroke-width:4px
+    style OtherUI fill:#95a5a6,stroke:#7f8c8d,color:#fff,stroke-dasharray: 5 5
+```
+
+**Flow:**
+- System displays welcome overlay with greeting
+- Gather Materials button is highlighted with animation
+- All other UI elements are dimmed (low opacity)
+- Player clicks highlighted button to proceed to Step 2
+
+---
+
+### Step 2: Manual Gathering
+
+**Player Experience:**
+
+```mermaid
+flowchart TD
+    Click["Player clicks<br/><b>Gather Materials</b>"]
+    Progress["<b>🌲 Gathering in Progress</b><br/>━━━━━━━━━━━━━━━━━━━━<br/>Progress Bar:<br/>[█████████░░░░░░] 60%<br/>Gathering..."]
+    Complete["<b>✅ Gathering Complete!</b><br/>━━━━━━━━━━━━━━━━━━━━<br/>You found: Wood x2<br/><br/>Toast Notification"]
+    Counter["<b>📊 Tutorial Progress</b><br/>Gather 2 more times<br/>Progress: 1/3"]
+    Repeat{{"Repeat<br/>2 more times"}}
+    Done["<b>✅ Goal Complete</b><br/>Total: 3 gathers<br/>(Progress: 3/3)"]
+    
+    Click --> Progress
+    Progress --> Complete
+    Complete --> Counter
+    Counter --> Repeat
+    Repeat --> Progress
+    Repeat --> Done
+    
+    style Click fill:#3498db,stroke:#2c3e50,color:#fff
+    style Progress fill:#f39c12,stroke:#e67e22,color:#fff,stroke-width:3px
+    style Complete fill:#2ecc71,stroke:#27ae60,color:#fff
+    style Counter fill:#9b59b6,stroke:#8e44ad,color:#fff
+    style Repeat fill:#34495e,stroke:#2c3e50,color:#fff
+    style Done fill:#27ae60,stroke:#229954,color:#fff,stroke-width:4px
+```
+
+**Flow:**
+- Player clicks Gather Materials button
+- Animated progress bar shows gathering in progress (2-3 seconds)
+- Toast notification appears with materials found
+- Tutorial requires 3 successful gathers total
+- Progress counter updates after each gather (1/3 → 2/3 → 3/3)
+- Player can continue gathering to stockpile materials
+
+---
+
+### Step 3: View Inventory & Recipe Book
+
+**Player Experience:**
+
+```mermaid
+flowchart TD
+    Prompt1["<b>💬 Tutorial Prompt</b><br/>Open your Inventory"]
+    InvTab[["<b>📦 Inventory Tab</b><br/>(Highlighted)"]]
+    InvPanel["<b>📦 Inventory Panel</b><br/>━━━━━━━━━━━━━━━━━━━━<br/>🪵 Wood x2<br/>🪨 Stone x1<br/>🌿 Simple Herbs x1<br/>━━━━━━━━━━━━━━━━━━━━"]
+    Prompt2["<b>💬 Tutorial Prompt</b><br/>Now open Recipe Book"]
+    RecipeTab[["<b>📖 Recipe Book Tab</b><br/>(Highlighted)"]]
+    RecipePanel["<b>📖 Recipe Book Panel</b><br/>━━━━━━━━━━━━━━━━━━━━<br/>✅ Simple Health Potion ⭐<br/>✅ Wooden Training Sword<br/>✅ Stone Amulet<br/>━━━━━━━━━━━━━━━━━━━━"]
+    Select["<b>👆 Player Selects</b><br/>Simple Health Potion"]
+    
+    Prompt1 --> InvTab
+    InvTab --> InvPanel
+    InvPanel --> Prompt2
+    Prompt2 --> RecipeTab
+    RecipeTab --> RecipePanel
+    RecipePanel --> Select
+    
+    style Prompt1 fill:#3498db,stroke:#2c3e50,color:#fff
+    style InvTab fill:#2ecc71,stroke:#27ae60,color:#fff,stroke-width:4px
+    style InvPanel fill:#ecf0f1,stroke:#95a5a6,color:#2c3e50,stroke-width:2px
+    style Prompt2 fill:#3498db,stroke:#2c3e50,color:#fff
+    style RecipeTab fill:#2ecc71,stroke:#27ae60,color:#fff,stroke-width:4px
+    style RecipePanel fill:#ecf0f1,stroke:#95a5a6,color:#2c3e50,stroke-width:2px
+    style Select fill:#e74c3c,stroke:#c0392b,color:#fff,stroke-width:3px
+```
+
+**Flow:**
+- Tutorial highlights Inventory tab with pulsing animation
+- Player clicks tab to open inventory panel
+- Inventory displays all gathered materials with icons and quantities
+- Tutorial prompt appears: "Now open Recipe Book"
+- Recipe Book tab becomes highlighted
+- Player opens recipe book panel
+- Three starter recipes shown (all unlocked by default)
+- Tutorial guides player to select Simple Health Potion recipe
+
+---
+
+### Step 4: Craft First Item
+
+**Player Experience:**
+
+```mermaid
+flowchart TD
+    RecipeDetails["<b>🛠️ Recipe: Simple Health Potion</b><br/>━━━━━━━━━━━━━━━━━━━━<br/>Requirements:<br/>• 🌿 Simple Herbs x1 ✅<br/>• 💧 Water x1 ✅<br/>━━━━━━━━━━━━━━━━━━━━"]
+    CraftBtn[["<b>🔨 Craft Button</b><br/>(Highlighted)"]]
+    Crafting["<b>⏱️ Crafting in Progress</b><br/>━━━━━━━━━━━━━━━━━━━━<br/>Simple Health Potion<br/>[██████████░░░░░░] 65%<br/>━━━━━━━━━━━━━━━━━━━━"]
+    Hint["<b>💡 Tutorial Hint</b><br/>Gather more materials<br/>while waiting!"]
+    Multitask["<b>🌲 Gather Materials</b><br/>(Still available)"]
+    Complete["<b>✅ Crafting Complete!</b><br/>━━━━━━━━━━━━━━━━━━━━<br/>Simple Health Potion x1<br/>→ Added to Inventory<br/>━━━━━━━━━━━━━━━━━━━━"]
+    Progress["<b>📊 Milestone Updated</b><br/>Craft 5 items: 1/5 ✅"]
+    
+    RecipeDetails --> CraftBtn
+    CraftBtn --> Crafting
+    Crafting --> Hint
+    Hint -.player can.-> Multitask
+    Crafting --> Complete
+    Complete --> Progress
+    
+    style RecipeDetails fill:#ecf0f1,stroke:#95a5a6,color:#2c3e50,stroke-width:2px
+    style CraftBtn fill:#2ecc71,stroke:#27ae60,color:#fff,stroke-width:4px
+    style Crafting fill:#f39c12,stroke:#e67e22,color:#fff,stroke-width:3px
+    style Hint fill:#3498db,stroke:#2980b9,color:#fff
+    style Multitask fill:#1abc9c,stroke:#16a085,color:#fff,stroke-dasharray: 5 5
+    style Complete fill:#2ecc71,stroke:#27ae60,color:#fff,stroke-width:3px
+    style Progress fill:#9b59b6,stroke:#8e44ad,color:#fff
+```
+
+**Flow:**
+- Recipe panel displays requirements with validation checkmarks
+- System confirms player has sufficient materials
+- Tutorial highlights Craft button with pulsing animation
+- Player clicks to queue crafting job
+- Progress bar animates showing crafting in progress (5-10 seconds)
+- Tutorial teaches multi-tasking: gathering while crafting
+- Toast notification appears when crafting completes
+- Item automatically added to inventory
+- Milestone counter updates (1/5 items crafted)
+
+---
+
+### Step 5: Stock Your Shop
+
+**Player Experience:**
+
+```mermaid
+flowchart TD
+    Prompt["<b>💬 Tutorial Prompt</b><br/>Open Shop panel"]
+    ShopTab[["<b>🏪 Shop Tab</b><br/>(Highlighted)"]]
+    EmptyDisplay["<b>🏪 Shop Display</b><br/>━━━━━━━━━━━━━━━━━━━━<br/>6 Empty Slots:<br/>[ ] [ ] [ ] [ ] [ ] [ ]<br/>━━━━━━━━━━━━━━━━━━━━"]
+    InventoryItem["<b>� Inventory</b><br/>━━━━━━━━━━━━━━━━━━━━<br/>�💚 Health Potion x1<br/>← Drag this!<br/>━━━━━━━━━━━━━━━━━━━━"]
+    Drag["<b>👆 Player Drags</b><br/>Item to display slot"]
+    StockedDisplay["<b>🏪 Shop Display</b><br/>━━━━━━━━━━━━━━━━━━━━<br/>[💚<br/>5g] [ ] [ ] [ ] [ ] [ ]<br/>━━━━━━━━━━━━━━━━━━━━"]
+    Success["<b>✅ Success!</b><br/>Item is now for sale<br/>Price: 5 gold (auto-calculated)"]
+    
+    Prompt --> ShopTab
+    ShopTab --> EmptyDisplay
+    EmptyDisplay --> InventoryItem
+    InventoryItem --> Drag
+    Drag --> StockedDisplay
+    StockedDisplay --> Success
+    
+    style Prompt fill:#3498db,stroke:#2c3e50,color:#fff
+    style ShopTab fill:#2ecc71,stroke:#27ae60,color:#fff,stroke-width:4px
+    style EmptyDisplay fill:#ecf0f1,stroke:#95a5a6,color:#2c3e50,stroke-width:2px
+    style InventoryItem fill:#f39c12,stroke:#e67e22,color:#fff,stroke-width:3px
+    style Drag fill:#e74c3c,stroke:#c0392b,color:#fff
+    style StockedDisplay fill:#ecf0f1,stroke:#95a5a6,color:#2c3e50,stroke-width:2px
+    style Success fill:#2ecc71,stroke:#27ae60,color:#fff,stroke-width:3px
+```
+
+**Flow:**
+- Tutorial highlights Shop tab with pulsing animation
+- Player clicks to open shop management panel
+- Display shows 6 empty slots in a grid layout
+- Tutorial highlights the crafted Health Potion in inventory
+- Player uses drag-and-drop to move item to display slot
+- Item appears on display with icon and auto-calculated price (5g base value)
+- Success toast confirms item is ready for sale
+- Customers can now purchase this item
+
+---
+
+### Step 6: First Sale
+
+**Player Experience:**
+
+```mermaid
+flowchart TD
+    Spawn["<b>🎬 Tutorial Event</b><br/>Scripted customer spawns<br/>(Guaranteed purchase)"]
+    Walking["<b>🚶 Customer Approaching</b><br/>━━━━━━━━━━━━━━━━━━━━<br/>Customer walks to shop<br/>(Walking animation)<br/>━━━━━━━━━━━━━━━━━━━━"]
+    Browsing["<b>🤔 Customer Browsing</b><br/>━━━━━━━━━━━━━━━━━━━━<br/>💭 'I need a health potion!'<br/>(Thought bubble)<br/>━━━━━━━━━━━━━━━━━━━━"]
+    Decision["<b>✅ Customer Decides</b><br/>Selecting Health Potion<br/>(2-3 second delay)"]
+    Purchase["<b>💰 Sale Complete!</b><br/>━━━━━━━━━━━━━━━━━━━━<br/>💚 Health Potion → Customer<br/>💰 5 Gold → Treasury<br/>━━━━━━━━━━━━━━━━━━━━"]
+    Celebration["<b>🎉 First Sale Toast!</b><br/>+5 Gold earned<br/>(Celebration animation)"]
+    MilestoneUpdate["<b>📊 Milestones Updated</b><br/>• Make 3 sales: 1/3 ✅<br/>• Earn 100 gold: 5/100"]
+    
+    Spawn --> Walking
+    Walking --> Browsing
+    Browsing --> Decision
+    Decision --> Purchase
+    Purchase --> Celebration
+    Celebration --> MilestoneUpdate
+    
+    style Spawn fill:#9b59b6,stroke:#8e44ad,color:#fff
+    style Walking fill:#3498db,stroke:#2980b9,color:#fff
+    style Browsing fill:#f39c12,stroke:#e67e22,color:#fff,stroke-width:2px
+    style Decision fill:#1abc9c,stroke:#16a085,color:#fff
+    style Purchase fill:#e74c3c,stroke:#c0392b,color:#fff,stroke-width:3px
+    style Celebration fill:#f1c40f,stroke:#f39c12,color:#2c3e50,stroke-width:4px
+    style MilestoneUpdate fill:#2ecc71,stroke:#27ae60,color:#fff
+```
+
+**Flow:**
+- Tutorial spawns scripted customer (guaranteed purchase for first sale)
+- Customer sprite walks from edge of screen to shop entrance
+- Customer browses display with thinking animation
+- Thought bubble appears: "I need a health potion!"
+- Customer makes decision (2-3 second evaluation)
+- Purchase animation plays (coin sound + visual effect)
+- Item removed from shop display
+- Gold counter animates increase (+5g)
+- Celebration toast with confetti effect
+- Milestone progress updates: 1/3 sales, 5/100 gold
+
+---
+
 ### Step 7: Tutorial Complete - Show Goals
 
-```
-🎓 Tutorial Complete!
-┌────────────────────────────────────┐
-│ You've learned the basics!         │
-│                                    │
-│ 🎯 NEXT GOAL:                      │
-│ Unlock Adventurer Management       │
-│                                    │
-│ Progress:                          │
-│ ✅ Gather 3 material types (3/3)  │
-│ ⏳ Craft 5 items (1/5)             │
-│ ⏳ Make 3 sales (1/3)              │
-│ ⏳ Earn 100 gold (5/100)           │
-│                                    │
-│ [Continue]                         │
-└────────────────────────────────────┘
+**Player Experience:**
+
+```mermaid
+flowchart TD
+    Complete["<b>🎓 Tutorial Complete!</b><br/>━━━━━━━━━━━━━━━━━━━━<br/>You've learned the basics!<br/>━━━━━━━━━━━━━━━━━━━━"]
+    NextGoal["<b>🎯 NEXT GOAL</b><br/>Unlock Adventurer Management"]
+    Progress["<b>📊 Progress to Phase 2</b><br/>━━━━━━━━━━━━━━━━━━━━<br/>✅ Gather 3 material types (3/3)<br/>⏳ Craft 5 items (1/5)<br/>⏳ Make 3 sales (1/3)<br/>⏳ Earn 100 gold (5/100)<br/>━━━━━━━━━━━━━━━━━━━━"]
+    ContinueBtn[["<b>Continue Button</b><br/>(Click to proceed)"]]
+    FreePlay["<b>🎮 Free Play Mode</b><br/>━━━━━━━━━━━━━━━━━━━━<br/>All systems active<br/>Work toward Phase 2 unlock<br/>━━━━━━━━━━━━━━━━━━━━"]
+    TutorialFlag["<b>⚙️ System Update</b><br/>Tutorial marked complete<br/>(Never shows again)"]
+    
+    Complete --> NextGoal
+    NextGoal --> Progress
+    Progress --> ContinueBtn
+    ContinueBtn --> FreePlay
+    ContinueBtn --> TutorialFlag
+    
+    style Complete fill:#f1c40f,stroke:#f39c12,color:#2c3e50,stroke-width:4px
+    style NextGoal fill:#e74c3c,stroke:#c0392b,color:#fff,stroke-width:3px
+    style Progress fill:#ecf0f1,stroke:#95a5a6,color:#2c3e50,stroke-width:2px
+    style ContinueBtn fill:#2ecc71,stroke:#27ae60,color:#fff,stroke-width:4px
+    style FreePlay fill:#3498db,stroke:#2980b9,color:#fff,stroke-width:3px
+    style TutorialFlag fill:#95a5a6,stroke:#7f8c8d,color:#fff
 ```
 
-### Free Play - Phase 1
+**Flow:**
+- After first sale completes, tutorial completion overlay appears
+- Displays congratulations message with celebration animation
+- Shows "NEXT GOAL" card: Unlock Adventurer Management (Phase 2)
+- Lists all four unlock requirements with status indicators:
+  - ✅ Completed requirements (green checkmark)
+  - ⏳ In-progress requirements (progress bars)
+- Player clicks Continue button to dismiss overlay
+- Tutorial system sets completion flag (persistent save data)
+- Player enters free play mode with all Phase 1 systems active
+- Progress tracker remains visible in UI for continued guidance
+
+---
+
+## Free Play - Phase 1
 
 **Player now has full control of all systems:**
 - Manual gathering (unlimited)
