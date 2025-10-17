@@ -25,7 +25,7 @@ Implement a manual crafting system where players can use collected materials to 
 
 ### 2. Item System
 - [ ] Define base Item class (ID, Name, Type, Description, Value)
-- [ ] Create Equipment abstract class (stats, durability)
+- [ ] Create Equipment abstract class (stats)
 - [ ] Implement Weapon class (flat damage bonus)
 - [ ] Implement Armor class (flat damage reduction)
 - [ ] Add quality tier modifiers (higher quality = better stats)
@@ -74,7 +74,6 @@ Implement a manual crafting system where players can use collected materials to 
 - [ ] Show equipped weapon and armor
 - [ ] Implement equip/unequip buttons
 - [ ] Display equipment stats and bonuses
-- [ ] Show equipment durability (if applicable)
 - [ ] Add visual feedback when stats change
 
 ### 9. Testing
@@ -103,7 +102,6 @@ Implement a manual crafting system where players can use collected materials to 
 
 **Equipment** (Abstract, inherits Item)
 ```csharp
-- Durability: int (current/max)
 - EquipmentSlot: EquipmentSlot (Weapon, Armor)
 ```
 
@@ -353,7 +351,6 @@ Implement a manual crafting system where players can use collected materials to 
 - Use Godot C# best practices for UI scripts
 - Keep systems generic and extensible for future item types
 - Equipment system should be expandable (more slots, consumables, etc.)
-- Consider adding durability system in future iterations
 - Damage calculations must never result in negative values
 
 ---

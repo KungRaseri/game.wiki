@@ -236,7 +236,6 @@ Inventory list showing only equippable items
 - Items selected from **Shopkeeper Inventory list** (filtered to compatible equipment)
 - Click equipment slot → Opens equipment selection modal with filtered list
 - Better equipment → stronger adventurer → deeper dungeon progress
-- Equipment durability (optional): degrades over expeditions
 
 **Implementation:**
 ```csharp

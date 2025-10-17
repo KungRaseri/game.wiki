@@ -63,7 +63,6 @@ Fantasy Shop Keeper
 ### Loot System
 - **Material Rarity**: Common (gray) → Uncommon (green) → Rare (blue) → Epic (purple) → Legendary (gold)
 - **Item Quality**: Items can have different levels of quality
-- **Item Durability**: Items can have differenet levels of durability
 - **Item Statistics**: Items can have different beneficial and detrimental statistics
 - **Mixed Drops**: Each expedition returns materials + occasional finished items
 - **Auto-Collect**: Materials go to storage, player decides what to craft
