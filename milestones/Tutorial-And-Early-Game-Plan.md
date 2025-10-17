@@ -22,11 +22,31 @@ This document outlines the **first-time player experience** for Fantasy Shop Kee
 
 **What the player has at game start:**
 - **0 gold** in treasury
-- **Empty inventory** (20 slot capacity)
-- **Empty shop** (6 display slots)
+- **Empty Shopkeeper Inventory** (20 slot capacity - upgradeable later)
+- **Empty Shop Display** (6 display slots - upgradeable later)
 - **3 starter recipes** unlocked (details below)
 - **Access to manual gathering** button
-- **No adventurers** (locked until Phase 2)
+- **No adventurers** (locked until Phase 2 progression)
+- **No adventurer party** (unlocked in Phase 2)
+
+**Inventory System at Game Start:**
+```
+┌─────────────────────────────────────────┐
+│ 🎒 Shopkeeper Inventory                 │
+│ Capacity: 20 slots (expandable)         │
+│ Status: Empty (ready for materials)     │
+├─────────────────────────────────────────┤
+│ 🏪 Shop Display Inventory               │
+│ Display Slots: 6 (expandable)           │
+│ Status: Empty (waiting for items)       │
+├─────────────────────────────────────────┤
+│ ⚔️ Adventurer Party (LOCKED)            │
+│ Unlock: Complete Phase 1 milestones     │
+│ • Craft 5 items                         │
+│ • Make 3 sales                          │
+│ • Earn 100 gold                         │
+└─────────────────────────────────────────┘
+```
 
 ### Tutorial Flow
 
@@ -56,12 +76,13 @@ surrounding area."
 ---
 
 #### Step 2: Material Gathering
-**Objective**: Teach manual gathering mechanic
+**Objective**: Teach manual gathering mechanic and Shopkeeper Inventory
 
 **UI Elements:**
 - Highlighted "Gather Materials" button
 - Gathering progress indicator (3 seconds per gather)
 - Material gained toast notifications
+- Shopkeeper Inventory panel showing new materials
 
 **Script:**
 ```
@@ -69,16 +90,20 @@ surrounding area."
 area for crafting materials. Each gather takes a few seconds."
 
 [After first gather completes]
-"Great! You found some materials. Gather 2 more times to 
-collect enough for your first craft."
+"Great! You found some materials. These are now in your 
+Shopkeeper Inventory - your personal storage for materials 
+and crafted items.
+
+Gather 2 more times to collect enough for your first craft."
 ```
 
 **Tutorial Requirements:**
 - Player must complete 3 manual gathers
-- Materials gained: 
+- Materials gained (added to **Shopkeeper Inventory**): 
   - 2-3x Wood (Common)
   - 1-2x Stone (Common)
   - 1x Simple Herbs (Common)
+- Show Shopkeeper Inventory updating in real-time
 
 **Implementation Notes:**
 ```csharp
@@ -91,6 +116,8 @@ public record TutorialGatherCommand : ICommand
 // Returns fixed drops for tutorial reliability
 public class TutorialGatherCommandHandler : ICommandHandler<TutorialGatherCommand>
 {
+    private readonly IShopkeeperInventoryManager _shopkeeperInventory;
+    
     public async Task HandleAsync(TutorialGatherCommand command, CancellationToken ct)
     {
         var drops = command.GatherAttempt switch
@@ -101,7 +128,11 @@ public class TutorialGatherCommandHandler : ICommandHandler<TutorialGatherComman
             _ => Array.Empty<MaterialDrop>()
         };
         
-        // Add to inventory, show toast, trigger next tutorial step
+        // Add to SHOPKEEPER INVENTORY
+        await _shopkeeperInventory.AddMaterialsAsync(drops);
+        
+        // Show toast: "Added to Shopkeeper Inventory: Wood x2"
+        // Trigger next tutorial step if gather attempt == 3
     }
 }
 ```
@@ -109,18 +140,26 @@ public class TutorialGatherCommandHandler : ICommandHandler<TutorialGatherComman
 ---
 
 #### Step 3: Inventory & Recipe Book
-**Objective**: Teach navigation and recipe selection
+**Objective**: Teach navigation between Shopkeeper Inventory and Recipe Book
 
 **UI Elements:**
-- Highlight "Inventory" tab/button
-- Highlight "Recipe Book" tab/button
+- Highlight "Shopkeeper Inventory" tab/button
+- Highlight "Recipe Book" tab/button  
 - Recipe details panel with requirements
 
 **Script:**
 ```
 "Let's see what you can craft with these materials.
 
-Open your Recipe Book to see available recipes. You have 
+First, open your Shopkeeper Inventory to see what materials 
+you've gathered."
+
+[After opening Shopkeeper Inventory]
+"Perfect! You can see all your materials here. This is your 
+personal storage - everything you gather or craft goes here 
+first before you decide what to do with it.
+
+Now open your Recipe Book to see available recipes. You have 
 3 starter recipes unlocked."
 
 [After opening recipe book]
@@ -129,42 +168,48 @@ item that sells well to adventurers passing through town."
 ```
 
 **Tutorial Requirements:**
-- Player opens Inventory (to see materials)
+- Player opens **Shopkeeper Inventory** (to see materials with counts)
 - Player opens Recipe Book
 - Player selects "Simple Health Potion" recipe
-- Shows material requirements vs current inventory
+- Shows material requirements vs **current Shopkeeper Inventory**
+- Displays checkmarks for available materials
 
 ---
 
 #### Step 4: Crafting Your First Item
-**Objective**: Teach crafting mechanics
+**Objective**: Teach crafting mechanics and Shopkeeper Inventory flow
 
 **UI Elements:**
 - Crafting panel with "Craft" button highlighted
 - Progress bar (10 second craft time for tutorial)
 - Success notification
+- Shopkeeper Inventory update on completion
 
 **Script:**
 ```
 "You have everything needed to craft this potion!
 
 Click 'Craft' to begin. Crafting takes time, but you can 
-continue doing other tasks while it works."
+continue doing other tasks while it works. The materials 
+will be taken from your Shopkeeper Inventory."
 
 [After crafting starts]
 "While your item crafts, let's gather more materials. 
 Successful shops always need more inventory!"
 
 [After crafting completes]
-"Excellent! Your first crafted item is ready. Now let's 
-put it on display in your shop."
+"Excellent! Your first crafted item is ready and has been 
+added to your Shopkeeper Inventory. Now let's put it on 
+display in your shop."
 ```
 
 **Tutorial Requirements:**
 - Player clicks "Craft" button
+- Materials deducted from **Shopkeeper Inventory**
 - Crafting progress shown (10 seconds)
 - Player encouraged to gather more materials during craft
-- Completion toast notification
+- Crafted item added to **Shopkeeper Inventory**
+- Completion toast notification: "Simple Health Potion added to Shopkeeper Inventory"
 
 **Implementation Notes:**
 ```csharp
@@ -174,35 +219,75 @@ public record TutorialCraftCommand : ICommand
     public string RecipeId { get; init; } = string.Empty;
     public bool IsTutorial { get; init; } = false; // Reduces time to 10s
 }
+
+// On completion, item goes to Shopkeeper Inventory
+public class CraftingCompleteEventHandler
+{
+    private readonly IShopkeeperInventoryManager _shopkeeperInventory;
+    
+    public async Task OnCraftingComplete(CraftedItem item)
+    {
+        await _shopkeeperInventory.AddCraftedItemAsync(item);
+        // Show toast notification
+    }
+}
 ```
 
 ---
 
 #### Step 5: Stocking Your Shop
-**Objective**: Teach shop display management
+**Objective**: Teach Shop Display management and inventory transfer
 
 **UI Elements:**
-- Shop display panel with empty slots
+- Shop Display panel with 6 empty slots
+- Shopkeeper Inventory panel (source)
 - Drag-and-drop visual guides
-- Slot highlighting
+- Slot highlighting and item preview
 
 **Script:**
 ```
 "Now let's put your potion on display where customers can buy it.
 
-Open your Shop panel and drag your 'Simple Health Potion' 
-from your inventory to one of the display slots."
+Open your Shop panel. You'll see 6 empty display slots - 
+these are what customers can see and purchase from.
+
+Drag your 'Simple Health Potion' from your Shopkeeper 
+Inventory to one of the display slots."
 
 [After item placed]
-"Perfect! Customers will now see this item when they visit. 
-The better the shelf placement, the more attention it gets."
+"Perfect! The item has been moved from your Shopkeeper 
+Inventory to your Shop Display. Customers will now see 
+this item when they visit.
+
+Notice the price is automatically set, but you can adjust 
+it later. The better items you display, the more customers 
+you'll attract!"
 ```
 
 **Tutorial Requirements:**
-- Player opens Shop panel
-- Player drags item from inventory to shop slot
-- Item appears on display with price tag
-- Confirmation feedback
+- Player opens Shop Display panel (shows 6 empty slots)
+- Player has Shopkeeper Inventory visible (shows crafted potion)
+- Player drags item from **Shopkeeper Inventory** → **Shop Display**
+- Item transferred (removed from Shopkeeper Inventory, added to Display Slot 1)
+- Item appears in Shop Display with auto-calculated price (5 gold)
+- Confirmation toast: "Simple Health Potion added to Shop Display"
+
+**Visual Representation:**
+```
+BEFORE:
+┌─────────────────────┐    ┌─────────────────────┐
+│ Shopkeeper Inventory│    │   Shop Display      │
+│ • Health Potion x1  │    │ [ ] [ ] [ ] [ ] [ ] │
+│ • Wood x1           │    │ [ ] (all empty)     │
+└─────────────────────┘    └─────────────────────┘
+
+AFTER (drag potion to first slot):
+┌─────────────────────┐    ┌─────────────────────┐
+│ Shopkeeper Inventory│    │   Shop Display      │
+│ • Wood x1           │    │ [💚] [ ] [ ] [ ]    │
+│ (potion moved out)  │    │ [5g]    (5 empty)   │
+└─────────────────────┘    └─────────────────────┘
+```
 
 ---
 
@@ -465,9 +550,12 @@ When all milestone requirements are met:
 
 Your shop has grown successful enough to hire adventurers!
 
-Adventurers can explore dangerous dungeons to gather rare 
-materials you can't find manually. They'll face monsters, 
-collect loot, and return with valuable resources.
+Adventurers can be organized into parties to explore dangerous 
+dungeons and gather rare materials you can't find manually. 
+
+Each adventurer can be equipped with weapons, armor, and 
+accessories that boost their stats. Better equipment means 
+they can explore deeper dungeons and survive tougher monsters!
 
 Visit the new 'Adventurers' tab to hire your first explorer!"
 ```
@@ -475,48 +563,210 @@ Visit the new 'Adventurers' tab to hire your first explorer!"
 4. **"Adventurers" tab pulses/glows**
 5. **Tutorial markers appear** for adventurer system
 
+---
+
 ### Adventure System Tutorial (Phase 2 Introduction)
 
-**Step 1: Hire Your First Adventurer**
+#### **Step 1: Hire Your First Adventurer**
 ```
 "Welcome to Adventurer Management!
 
 Adventurers are brave souls who will explore dungeons on 
 your behalf. Let's hire your first adventurer.
 
-Cost: 50 gold (you'll earn this back quickly!)"
+Cost: 50 gold (you'll earn this back quickly from rare 
+materials they bring back!)"
 ```
 
-**Step 2: Send on First Expedition**
-```
-"Great! Now send your adventurer to 'Goblin Cave' - 
-the easiest dungeon available.
+**Tutorial Actions:**
+- Open Adventurer Hiring panel
+- Show available adventurers for hire (randomly generated)
+- Player selects and hires one adventurer
+- Adventurer added to available roster
 
-Expeditions take time (3-5 minutes). Your adventurer 
-will fight monsters automatically and return with materials."
+---
+
+#### **Step 2: Create Your First Party**
+```
+"Adventurers work together in parties for better survival!
+
+Let's create your first party. You can have up to 4 adventurers 
+in a party, but we'll start with just one for now.
+
+Click 'Create Party' and add your newly hired adventurer."
 ```
 
-**Step 3: Monitor Progress**
+**Tutorial Actions:**
+- Player clicks "Create Party" button
+- Names the party (e.g., "First Expedition Team")
+- Adds hired adventurer to party roster
+- Party created with **shared Party Inventory** (30 slot capacity)
+
+**Visual Representation:**
 ```
-"While your adventurer explores, you can:
+┌─────────────────────────────────────────┐
+│ 🎒 Party: "First Expedition Team"      │
+├─────────────────────────────────────────┤
+│ Members (1/4):                          │
+│ • Thorgrim Ironbeard (Level 1 Warrior)  │
+├─────────────────────────────────────────┤
+│ 📦 Party Inventory (Shared)             │
+│ Capacity: 0/30 slots used               │
+│ Status: Empty (ready for loot!)         │
+└─────────────────────────────────────────┘
+```
+
+---
+
+#### **Step 3: Equip Your Adventurer (Optional)**
+```
+"Before sending your adventurer into danger, you can equip 
+them with better gear from your Shopkeeper Inventory.
+
+Equipped items provide stat bonuses:
+• Weapons → +Attack damage
+• Armor → +Defense and health
+• Accessories → +Special bonuses
+
+For now, the Wooden Training Sword you crafted earlier 
+would be perfect! Want to equip it?"
+```
+
+**Tutorial Actions:**
+- Player opens adventurer equipment panel
+- Shows empty equipment slots (Main Hand, Off Hand, Armor, Accessory)
+- Player can optionally equip Wooden Training Sword from **Shopkeeper Inventory**
+- Equipment transferred from Shopkeeper Inventory → Adventurer Equipment
+- Adventurer stats update to show bonuses
+
+**Visual Representation:**
+```
+BEFORE Equipping:
+┌─────────────────────────────────────────┐
+│ ⚔️ Thorgrim Ironbeard - Equipment      │
+├─────────────────────────────────────────┤
+│ 🗡️  Main Hand: [Empty]                 │
+│ 🛡️  Off Hand: [Empty]                  │
+│ 👕  Armor: [Empty]                      │
+│ 💍  Accessory: [Empty]                  │
+├─────────────────────────────────────────┤
+│ Stats: 50 HP | 10 ATK | 5 DEF           │
+└─────────────────────────────────────────┘
+
+AFTER Equipping Wooden Training Sword:
+┌─────────────────────────────────────────┐
+│ ⚔️ Thorgrim Ironbeard - Equipment      │
+├─────────────────────────────────────────┤
+│ 🗡️  Main Hand: Wooden Training Sword   │
+│       +5 Attack, +2 Strength            │
+│ 🛡️  Off Hand: [Empty]                  │
+│ 👕  Armor: [Empty]                      │
+│ 💍  Accessory: [Empty]                  │
+├─────────────────────────────────────────┤
+│ Stats: 50 HP | 15 ATK (+5) | 5 DEF      │
+└─────────────────────────────────────────┘
+```
+
+---
+
+#### **Step 4: Send Party on First Expedition**
+```
+"Great! Now send your party to 'Goblin Cave' - the easiest 
+dungeon available.
+
+Your party will fight monsters automatically and collect 
+materials into their shared Party Inventory (30 slot capacity).
+
+Expeditions take time (3-5 minutes). When they return, all 
+materials in the Party Inventory will be transferred to 
+your Shopkeeper Inventory automatically!"
+```
+
+**Tutorial Actions:**
+- Player selects "Goblin Cave" dungeon
+- Player clicks "Send Expedition" button
+- Party status changes to "On Expedition"
+- Expedition timer starts (5 minutes for tutorial)
+- Party Inventory ready to collect loot
+
+---
+
+#### **Step 5: Monitor Progress**
+```
+"While your party explores, you can:
 • Continue gathering materials manually
-• Craft new items
-• Stock and sell in your shop
+• Craft new items from your Shopkeeper Inventory
+• Stock and sell items in your shop display
 
-Check the Expedition Panel to see their progress!"
+Check the Expedition Panel to see their combat progress 
+and Party Inventory filling up with loot!"
 ```
 
-**Step 4: Collect Expedition Loot**
-```
-"Your adventurer has returned!
+**Tutorial Actions:**
+- Shows expedition progress UI with real-time updates
+- Displays combat log as party fights monsters
+- Shows Party Inventory filling up with materials
+- Player can do other activities while waiting
 
-They defeated 3 goblins and collected:
-• Iron Ore x2 (Uncommon)
-• Goblin Tooth x1 (Uncommon)
-• Gold Coins +10
+**Party Inventory During Expedition:**
+```
+┌─────────────────────────────────────────┐
+│ 📦 Party Inventory (During Expedition)  │
+│ Capacity: 8/30 slots used               │
+├─────────────────────────────────────────┤
+│ Loot Collected:                         │
+│ • Iron Ore x2 (from Goblin #1)          │
+│ • Goblin Tooth x1 (from Goblin #2)      │
+│ • Leather Scraps x3 (from Goblin #3)    │
+│ • Gold Coins +10 (treasure chest)       │
+└─────────────────────────────────────────┘
+```
+
+---
+
+#### **Step 6: Collect Expedition Loot**
+```
+"Your party has returned safely!
+
+They defeated 3 goblins and collected valuable materials 
+in their Party Inventory. All items are now being 
+transferred to your Shopkeeper Inventory automatically!
+
+Items transferred:
+• Iron Ore x2 (Uncommon) → Shopkeeper Inventory
+• Goblin Tooth x1 (Uncommon) → Shopkeeper Inventory  
+• Leather Scraps x3 (Common) → Shopkeeper Inventory
+• Gold Coins +10 → Treasury
 
 These materials can't be gathered manually and unlock 
 new recipes! Check your Recipe Book for new options."
+```
+
+**Tutorial Actions:**
+- Expedition completes successfully
+- All items in **Party Inventory** transferred to **Shopkeeper Inventory**
+- Party Inventory cleared (ready for next expedition)
+- Gold added to treasury
+- Toast notifications for each material type
+- New recipes unlocked popup
+
+**Inventory Flow:**
+```
+Party Returns:
+┌─────────────────────────┐       ┌─────────────────────────┐
+│ Party Inventory         │  →→→  │ Shopkeeper Inventory    │
+│ • Iron Ore x2           │       │ • Wood x5 (existing)    │
+│ • Goblin Tooth x1       │       │ • Stone x2 (existing)   │
+│ • Leather Scraps x3     │       │ • Iron Ore x2 (NEW!)    │
+│ Capacity: 8/30          │       │ • Goblin Tooth x1 (NEW!)│
+└─────────────────────────┘       │ • Leather Scraps x3     │
+         ↓                         └─────────────────────────┘
+Party Inventory Cleared:
+┌─────────────────────────┐
+│ Party Inventory         │
+│ Capacity: 0/30          │
+│ (Ready for next trip!)  │
+└─────────────────────────┘
 ```
 
 ---

@@ -27,6 +27,400 @@
 
 ---
 
+## 🎒 Inventory & Equipment System Architecture
+
+### 📦 Inventory System Overview
+
+The game features **four distinct inventory types**, each with its own UI pattern optimized for its purpose:
+
+#### **UI Design Philosophy**
+
+**List/Table-Based Inventories** (Shopkeeper, Party):
+- Searchable, filterable, sortable for efficient browsing
+- Stack-based with automatic merging
+- Hover tooltips for detailed information
+- Designed for managing hundreds of item types
+- Infinite scroll, no pagination
+
+**Visual/Grid-Based Displays** (Shop Display, Equipment):
+- Visual representation for intentional placement
+- Limited capacity encouraging strategic decisions
+- Direct manipulation (click/drag)
+- Aesthetic presentation matters (shelf display, character sheet)
+
+---
+
+#### **1. Shopkeeper Personal Inventory**
+```
+Purpose: Storage for materials and crafted items before shop display
+Owner: The Player's Shopkeeper Character
+Capacity: 50 item types (stacks, upgradeable)
+UI: List/Table with search, filter, sort capabilities
+```
+
+**Contains:**
+- Raw materials gathered manually or received from adventurers
+- Crafted items awaiting placement in shop display
+- Items removed from shop display
+- Special items and quest rewards
+
+**Key Behaviors:**
+- Acts as the **central hub** for all item transfers
+- Materials from gathering/adventurers → Shopkeeper Inventory
+- Crafted items → Shopkeeper Inventory → Shop Display
+- Items can be sold directly from inventory or placed in shop
+- Searchable, filterable, and sortable for large collections
+
+**Implementation:**
+```csharp
+public class ShopkeeperInventory : InventoryManager
+{
+    public int BaseCapacity { get; } = 50;
+    public int BonusCapacity { get; set; } = 0; // From upgrades
+    public int TotalCapacity => BaseCapacity + BonusCapacity;
+    
+    // Materials section
+    public IReadOnlyList<Material> Materials { get; }
+    
+    // Crafted items section
+    public IReadOnlyList<CraftedItem> CraftedItems { get; }
+    
+    // Quick access methods
+    public bool HasMaterialsForRecipe(RecipeId recipeId);
+    public void TransferToShopDisplay(ItemId itemId, int displaySlot);
+    public void ReceiveFromAdventurers(IEnumerable<Material> materials);
+}
+```
+
+---
+
+#### **2. Shop Display Inventory**
+```
+Purpose: Public-facing inventory visible to customers
+Owner: The Shop (visible to all customers)
+Capacity: 6 display slots (upgradeable via shop expansions)
+UI: Visual Grid (shelf/counter display for aesthetic appeal)
+```
+
+**Contains:**
+- Items actively for sale to customers
+- Each slot can hold 1 item type with quantity and price
+- Visual shelf representation in shop front
+- Empty slots intentionally visible to encourage stocking
+
+**Key Behaviors:**
+- **Only items in shop display can be purchased** by customers
+- Items are selected from Shopkeeper Inventory **list** and placed in display **slots**
+- When item sells, it's removed from display and gold added to treasury
+- Empty slots reduce shop attractiveness (incentive to keep stocked)
+- Pricing can be adjusted per-item via click interaction
+- Slot positioning may affect customer browsing patterns (future: premium slots)
+
+**Implementation:**
+```csharp
+public class ShopDisplayInventory : InventoryManager
+{
+    public int DisplaySlots { get; private set; } = 6; // Upgradeable
+    
+    public class DisplaySlot
+    {
+        public int SlotIndex { get; set; }
+        public ItemId? ItemId { get; set; }
+        public int Quantity { get; set; }
+        public int PricePerUnit { get; set; }
+        public bool IsEmpty => ItemId == null;
+    }
+    
+    public IReadOnlyList<DisplaySlot> Slots { get; }
+    
+    // Shop-specific methods
+    public void PlaceItemInSlot(int slotIndex, ItemId itemId, int quantity, int price);
+    public void RemoveItemFromSlot(int slotIndex);
+    public void AdjustPrice(int slotIndex, int newPrice);
+    public bool PurchaseItem(int slotIndex, int quantity, out CraftedItem item);
+}
+```
+
+---
+
+#### **3. Adventurer Party Inventory**
+```
+Purpose: Shared storage for materials collected during expeditions
+Owner: The Adventurer Party (shared among all adventurers)
+Capacity: 30 item types (stacks, represents party carrying capacity)
+UI: List/Table with live updates during expedition
+```
+
+**Contains:**
+- Materials collected during dungeon expeditions (auto-stacked)
+- Loot from defeated monsters (merged by type)
+- Treasure items found in dungeons
+- Temporary storage during active expeditions
+
+**Key Behaviors:**
+- **Shared pool** accessible by all adventurers in the party
+- Fills up during expeditions as monsters are defeated (real-time list updates)
+- When party returns, contents **auto-transferred to Shopkeeper Inventory list**
+- Capacity limits how many item types can be collected per expedition
+- Full inventory (30 types) triggers "return to town" event
+- Read-only during expedition - no manual management
+
+**Implementation:**
+```csharp
+public class AdventurerPartyInventory : InventoryManager
+{
+    public int CarryingCapacity { get; private set; } = 30;
+    public int CurrentWeight { get; private set; }
+    public bool IsFull => CurrentWeight >= CarryingCapacity;
+    
+    // Materials collected during expeditions
+    public IReadOnlyList<Material> CollectedMaterials { get; }
+    
+    // Party-specific methods
+    public void AddLootFromCombat(IEnumerable<Material> loot);
+    public bool CanCarryMore(int additionalWeight);
+    public IEnumerable<Material> TransferAllToShopkeeper();
+    public void ClearAfterExpedition(); // Called when returning to town
+    
+    // Events
+    public event EventHandler<InventoryFullEventArgs> InventoryFull;
+}
+```
+
+---
+
+#### **4. Individual Adventurer Equipment**
+```
+Purpose: Items equipped on specific adventurers for stat bonuses
+Owner: Each Individual Adventurer
+Capacity: 4 fixed equipment slots (Weapon, Shield, Armor, Accessory)
+UI: Character Sheet with visual equipment slots
+```
+
+**Contains:**
+- Equipped items that provide attribute bonuses
+- NOT materials or consumables
+- Permanent stat modifications while equipped
+
+**Equipment Slots:**
+```
+Character Sheet View:
+┌─────────────────────────────────────┐
+│  Adventurer: Thorgrim Ironbeard     │
+│  Level 5 Warrior                    │
+├─────────────────────────────────────┤
+│  Stats: Base → Effective            │
+│  HP:  120 → 150 (+30)               │
+│  ATK:  25 →  40 (+15)               │
+│  DEF:  15 →  28 (+13)               │
+├─────────────────────────────────────┤
+│  🗡️  Main Hand: Iron Sword          │
+│       +15 Attack, +5 Strength       │
+├─────────────────────────────────────┤
+│  🛡️  Off Hand: Wooden Shield        │
+│       +10 Defense, +3 Constitution  │
+├─────────────────────────────────────┤
+│  👕  Armor: Leather Tunic            │
+│       +8 Defense, +2 Agility        │
+├─────────────────────────────────────┤
+│  💍  Accessory: Ring of Vitality    │
+│       +20 Max HP, +5 HP Regen       │
+└─────────────────────────────────────┘
+Click slot → Opens filtered Shopkeeper 
+Inventory list showing only equippable items
+```
+
+**Key Behaviors:**
+- **Equipped items provide passive bonuses** to adventurer stats
+- Bonuses apply to: Health, Attack, Defense, Speed, Crit Chance, etc.
+- Items selected from **Shopkeeper Inventory list** (filtered to compatible equipment)
+- Click equipment slot → Opens equipment selection modal with filtered list
+- Better equipment → stronger adventurer → deeper dungeon progress
+- Equipment durability (optional): degrades over expeditions
+
+**Implementation:**
+```csharp
+public class AdventurerEquipment
+{
+    public EquipmentSlot MainHand { get; set; }
+    public EquipmentSlot OffHand { get; set; }
+    public EquipmentSlot Armor { get; set; }
+    public EquipmentSlot Accessory { get; set; }
+    
+    // Calculated total bonuses
+    public EquipmentBonuses TotalBonuses => CalculateTotalBonuses();
+    
+    public void EquipItem(EquipmentSlotType slotType, EquippableItem item);
+    public EquippableItem? UnequipItem(EquipmentSlotType slotType);
+    public bool CanEquip(EquippableItem item); // Level/class restrictions
+}
+
+public class EquipmentBonuses
+{
+    public int AttackBonus { get; set; }
+    public int DefenseBonus { get; set; }
+    public int MaxHealthBonus { get; set; }
+    public int StrengthBonus { get; set; }
+    public int AgilityBonus { get; set; }
+    public int ConstitutionBonus { get; set; }
+    public float CritChanceBonus { get; set; }
+    public float AttackSpeedBonus { get; set; }
+}
+
+public class Adventurer
+{
+    public string Name { get; set; }
+    public AdventurerEquipment Equipment { get; set; }
+    
+    // Base stats (from leveling)
+    public int BaseHealth { get; set; }
+    public int BaseAttack { get; set; }
+    public int BaseDefense { get; set; }
+    
+    // Effective stats (base + equipment bonuses)
+    public int EffectiveHealth => BaseHealth + Equipment.TotalBonuses.MaxHealthBonus;
+    public int EffectiveAttack => BaseAttack + Equipment.TotalBonuses.AttackBonus;
+    public int EffectiveDefense => BaseDefense + Equipment.TotalBonuses.DefenseBonus;
+}
+```
+
+---
+
+### 🎯 Adventurer Party Structure
+
+#### **Party Composition**
+```
+Party = Group of 1-4 Adventurers + Shared Inventory
+```
+
+**Party Features:**
+- **Shared Inventory**: All adventurers contribute to and share party loot
+- **Individual Equipment**: Each adventurer has unique gear and stats
+- **Synergy Bonuses**: Party composition affects success rates
+- **Leadership System**: One adventurer designated as party leader
+
+**Implementation:**
+```csharp
+public class AdventurerParty
+{
+    public string PartyName { get; set; }
+    public List<Adventurer> Members { get; set; } = new();
+    public Adventurer? Leader { get; set; }
+    public AdventurerPartyInventory SharedInventory { get; set; }
+    
+    public int MaxPartySize { get; } = 4;
+    public int CurrentPartySize => Members.Count;
+    
+    // Party stats (aggregate of all members)
+    public int TotalPartyAttack => Members.Sum(a => a.EffectiveAttack);
+    public int TotalPartyDefense => Members.Sum(a => a.EffectiveDefense);
+    public int TotalPartyHealth => Members.Sum(a => a.EffectiveHealth);
+    
+    // Party management
+    public void AddMember(Adventurer adventurer);
+    public void RemoveMember(Adventurer adventurer);
+    public void SetLeader(Adventurer adventurer);
+    
+    // Synergy bonuses
+    public float SynergyBonus => CalculateSynergyBonus(); // Based on class composition
+}
+```
+
+---
+
+### 🔄 Inventory Flow Diagram
+
+```mermaid
+flowchart TD
+    Gathering["<b>🌲 Manual Gathering</b><br/>Player clicks gather"]
+    GatherLoot["Materials collected"]
+    
+    Expedition["<b>⚔️ Adventurer Expedition</b><br/>Party explores dungeon"]
+    Combat["Combat with monsters"]
+    MonsterLoot["Materials dropped"]
+    PartyInv["<b>📦 Party Inventory</b><br/>Temporary storage"]
+    
+    ShopkeeperInv["<b>🎒 Shopkeeper Inventory</b><br/>Central storage hub"]
+    
+    Crafting["<b>🛠️ Crafting System</b><br/>Consume materials"]
+    CraftedItem["Crafted item created"]
+    
+    ShopDisplay["<b>🏪 Shop Display</b><br/>6 slots for sale"]
+    Customer["<b>🚶 Customer Purchase</b>"]
+    Gold["<b>💰 Gold Treasury</b>"]
+    
+    Equipment["<b>⚔️ Adventurer Equipment</b><br/>Equip for bonuses"]
+    
+    Gathering --> GatherLoot
+    GatherLoot --> ShopkeeperInv
+    
+    Expedition --> Combat
+    Combat --> MonsterLoot
+    MonsterLoot --> PartyInv
+    PartyInv -->|Return to town| ShopkeeperInv
+    
+    ShopkeeperInv -->|Select recipe| Crafting
+    Crafting --> CraftedItem
+    CraftedItem --> ShopkeeperInv
+    
+    ShopkeeperInv -->|Drag to display| ShopDisplay
+    ShopkeeperInv -->|Equip item| Equipment
+    
+    ShopDisplay --> Customer
+    Customer --> Gold
+    
+    Equipment -.provides bonuses.-> Expedition
+    
+    style ShopkeeperInv fill:#3498db,stroke:#2c3e50,color:#fff,stroke-width:4px
+    style PartyInv fill:#9b59b6,stroke:#8e44ad,color:#fff,stroke-width:3px
+    style ShopDisplay fill:#2ecc71,stroke:#27ae60,color:#fff,stroke-width:3px
+    style Equipment fill:#e74c3c,stroke:#c0392b,color:#fff,stroke-width:3px
+    style Gold fill:#f1c40f,stroke:#f39c12,color:#2c3e50,stroke-width:3px
+```
+
+---
+
+### 🎮 Gameplay Loop with Inventory Systems
+
+```mermaid
+sequenceDiagram
+    participant Player
+    participant ShopkeeperInv as Shopkeeper<br/>Inventory
+    participant Party as Adventurer<br/>Party
+    participant PartyInv as Party<br/>Inventory
+    participant Equipment as Adventurer<br/>Equipment
+    participant Crafting as Crafting<br/>System
+    participant Display as Shop<br/>Display
+    participant Customer
+    
+    Note over Player,Customer: Early Game: Manual Gathering
+    Player->>ShopkeeperInv: Gather materials manually
+    ShopkeeperInv->>Crafting: Use materials to craft
+    Crafting->>ShopkeeperInv: Return crafted items
+    ShopkeeperInv->>Display: Place items in shop slots
+    Customer->>Display: Purchase item
+    Display->>Player: +Gold
+    
+    Note over Player,Customer: Mid Game: Adventurer System
+    Player->>Party: Send party on expedition
+    Party->>PartyInv: Collect loot from monsters
+    PartyInv->>ShopkeeperInv: Transfer all on return
+    ShopkeeperInv->>Equipment: Equip better gear
+    Equipment->>Party: Adventurer gets stronger
+    
+    Note over Player,Customer: Advanced: Full Loop
+    Player->>Display: Stock shop from inventory
+    Customer->>Display: Buy items for gold
+    Display->>Player: +Gold revenue
+    Player->>ShopkeeperInv: Use gold to buy upgrades
+    ShopkeeperInv->>Equipment: Better equipment from crafting
+    Equipment->>Party: Stronger adventurers
+    Party->>PartyInv: Better loot from harder dungeons
+    PartyInv->>ShopkeeperInv: Rare materials unlock recipes
+```
+
+---
+
 ## 📋 Integration & Polish Tasks
 
 ### 🎮 Core Game Loop Integration
@@ -39,7 +433,7 @@ Current Status: Partially Complete
 **Implementation Tasks:**
 - ✅ Basic scene structure in place (`MainGameScene.tscn`)
 - 🚧 Integrate all milestone UI components into cohesive interface
-- 🚧 Implement smooth transitions between game phases (Adventure → Crafting → Shop)
+- 🚧 Implement smooth transitions between game phases (Gathering → Adventure → Crafting → Shop)
 - 🚧 Create unified game state management across all systems
 - 🚧 Establish proper event flow for cross-system communication
 
